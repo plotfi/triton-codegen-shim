@@ -1,0 +1,21 @@
+[optimize] reference run of /home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/benches/attention.py
+[optimize] baseline 0.8684 ms; sessions: _attn_fwd-gfx950-bf2de4db84ddcc81
+[optimize] _attn_fwd-gfx950-bf2de4db84ddcc81: attempt 1 (1/3) running claude ...
+[optimize] _attn_fwd-gfx950-bf2de4db84ddcc81: attempt 1: accepted — x1.065 vs reference
+[optimize] _attn_fwd-gfx950-bf2de4db84ddcc81: attempt 2 (2/3) running claude ...
+[optimize] _attn_fwd-gfx950-bf2de4db84ddcc81: attempt 2: accepted — x1.108 vs reference
+[optimize] _attn_fwd-gfx950-bf2de4db84ddcc81: attempt 3 (3/3) running claude ...
+[optimize] _attn_fwd-gfx950-bf2de4db84ddcc81: attempt 3: accepted — x1.120 vs reference
+{
+  "script": "/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/benches/attention.py",
+  "agent": "claude",
+  "baseline_ms": 0.8683875203132629,
+  "sessions": {
+    "_attn_fwd-gfx950-bf2de4db84ddcc81": {
+      "best_ms": 0.7751660048961639,
+      "speedup": 1.120260066654479,
+      "has_best": true
+    }
+  }
+}
+(520.9s)

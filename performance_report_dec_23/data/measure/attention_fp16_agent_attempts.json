@@ -1,0 +1,120 @@
+{
+  "bench": "benches/attention.py",
+  "trials": 7,
+  "rep": 300,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-measure"
+      },
+      "trials": 7,
+      "median_ms": 0.944366991519928,
+      "min_ms": 0.9399250149726868,
+      "max_ms": 0.94930699467659,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_attn_fwd-gfx950-bf2de4db84ddcc81": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.9448069930076599,
+        0.9399250149726868,
+        0.9418669939041138,
+        0.94930699467659,
+        0.9446060061454773,
+        0.944366991519928,
+        0.9443069994449615
+      ]
+    },
+    "claude1": {
+      "variant": "candidate",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-plant-attn1"
+      },
+      "trials": 7,
+      "median_ms": 0.8434060215950012,
+      "min_ms": 0.841126024723053,
+      "max_ms": 0.8471660017967224,
+      "speedup_vs_pin": 1.1197062474536228,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-bf2de4db84ddcc81": "candidate.s"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.841126024723053,
+        0.8420249819755554,
+        0.8471660017967224,
+        0.8434060215950012,
+        0.8434060215950012,
+        0.8459270000457764,
+        0.8450070023536682
+      ]
+    },
+    "claude2": {
+      "variant": "candidate",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-plant-attn2"
+      },
+      "trials": 7,
+      "median_ms": 0.818186491727829,
+      "min_ms": 0.8137649893760681,
+      "max_ms": 0.8266455233097076,
+      "speedup_vs_pin": 1.154219729936672,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-bf2de4db84ddcc81": "candidate.s"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.8266455233097076,
+        0.8137649893760681,
+        0.8166464865207672,
+        0.8247659802436829,
+        0.8156459927558899,
+        0.818186491727829,
+        0.8184470236301422
+      ]
+    },
+    "claude3": {
+      "variant": "candidate",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-plant-attn3"
+      },
+      "trials": 7,
+      "median_ms": 0.8099054992198944,
+      "min_ms": 0.8053460121154785,
+      "max_ms": 0.8182470202445984,
+      "speedup_vs_pin": 1.1660212116469733,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-bf2de4db84ddcc81": "candidate.s"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.8105649948120117,
+        0.8155649900436401,
+        0.8092660009860992,
+        0.8099054992198944,
+        0.8077250123023987,
+        0.8053460121154785,
+        0.8182470202445984
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "1"
+  }
+}

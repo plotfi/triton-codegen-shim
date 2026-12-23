@@ -1,0 +1,1 @@
+{"runs": 50, "mismatching_runs": 0, "first_bad": null, "used": {"matmul_kernel-gfx950-998e2dfd651cf849": "candidate.s"}, "bench": "performance_report_dec_23/benches/matmul.py", "workdir": "/home/plotfi/TRITON_AMD/shim-work/dec23-plant-claude2"}

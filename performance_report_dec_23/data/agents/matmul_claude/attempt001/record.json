@@ -1,0 +1,95 @@
+{
+  "attempt": 1,
+  "agent": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 414.4
+  },
+  "baseline_ms": 0.1322610005736351,
+  "best_ms_before": 0.1322610005736351,
+  "validation": {
+    "assembled": true,
+    "candidate_stats": {
+      "agpr": 0,
+      "instructions": 1088,
+      "lds_bytes": 135104,
+      "mix": {
+        "barrier": 2,
+        "branch": 5,
+        "lds": 64,
+        "matrix": 128,
+        "salu": 180,
+        "smem": 3,
+        "valu": 616,
+        "vmem": 48,
+        "wait": 42
+      },
+      "occupancy": 2,
+      "scratch_bytes": 0,
+      "total_sgpr": 40,
+      "total_vgpr": 238,
+      "vgpr": 238
+    },
+    "compatibility": {
+      "errors": [],
+      "ok": true,
+      "warnings": []
+    },
+    "delta": {
+      "agpr": 0,
+      "instructions": 12,
+      "lds_bytes": 0,
+      "occupancy": 0,
+      "scratch_bytes": 0,
+      "total_sgpr": 0,
+      "total_vgpr": 8,
+      "vgpr": 8
+    },
+    "object_bytes": 12712,
+    "ok": true,
+    "reference_revision": "1cc8189160e9fcadaed98ea3e2bcf93ede335d99-1",
+    "reference_stats": {
+      "agpr": 0,
+      "instructions": 1076,
+      "lds_bytes": 135104,
+      "mix": {
+        "barrier": 2,
+        "branch": 5,
+        "lds": 64,
+        "matrix": 128,
+        "nop": 1,
+        "salu": 180,
+        "smem": 3,
+        "valu": 616,
+        "vmem": 48,
+        "wait": 29
+      },
+      "occupancy": 2,
+      "scratch_bytes": 0,
+      "total_sgpr": 40,
+      "total_vgpr": 230,
+      "vgpr": 230
+    },
+    "session": "matmul_kernel-gfx950-5bd25e5160ca1e1c",
+    "source": "candidate.s"
+  },
+  "used": "candidate.s",
+  "correctness": {
+    "ok": true,
+    "outputs": {
+      "c": {
+        "shape": [
+          4096,
+          4096
+        ],
+        "dtype": "torch.float16",
+        "max_abs_diff": 0.0,
+        "bit_identical": true,
+        "ok": true
+      }
+    }
+  },
+  "ms": 0.12810099869966507,
+  "status": "accepted",
+  "note": "x1.032 vs reference"
+}

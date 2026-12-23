@@ -1,0 +1,27 @@
+
+t09_bn128_bk64_s2_w4.latest.s.hsaco:	file format elf64-amdgpu
+
+Sections:
+Idx Name                 Size     VMA              Type
+  0                      00000000 0000000000000000 
+  1 .note                000003e0 0000000000000200 DATA
+  2 .dynsym              00000048 00000000000005e0 DATA
+  3 .gnu.hash            00000024 0000000000000628 DATA
+  4 .hash                00000020 000000000000064c DATA
+  5 .dynstr              00000020 000000000000066c DATA
+  6 .rodata              00000040 00000000000006c0 DATA
+  7 .text                00001140 0000000000001700 TEXT
+  8 .dynamic             00000070 0000000000003840 DATA
+  9 .relro_padding       00000750 00000000000038b0 BSS
+ 10 .AMDGPU.csdata       00000000 0000000000000000 
+ 11 .AMDGPU.gpr_maximums 00000000 0000000000000000 
+ 12 .debug_abbrev        0000004b 0000000000000000 DEBUG
+ 13 .debug_info          0000006f 0000000000000000 DEBUG
+ 14 .debug_ranges        00000080 0000000000000000 DEBUG
+ 15 .debug_str           0000005d 0000000000000000 DEBUG
+ 16 .debug_line          00000399 0000000000000000 DEBUG
+ 17 .debug_frame         00000038 0000000000000000 DEBUG
+ 18 .comment             00000063 0000000000000000 
+ 19 .symtab              000000c0 0000000000000000 
+ 20 .shstrtab            000000e0 0000000000000000 
+ 21 .strtab              00000082 0000000000000000 

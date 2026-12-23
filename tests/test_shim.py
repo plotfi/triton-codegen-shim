@@ -204,3 +204,27 @@ def test_compare_mode_against_candidate_lib(workdir, monkeypatch):
     assert used == "candidate_lib"
     compare = json.loads((workdir / sid / "compare.json").read_text())
     assert compare["ok"] and compare["revision"] != Shim().revision()
+
+
+@gpu
+@pytest.mark.skipif(not LATEST_LIB.is_file(), reason="needs a second codegen build (llvm-project-latest)")
+def test_candidate_flags_reach_compare_report(workdir, monkeypatch):
+    monkeypatch.setenv("SHIM_CANDIDATE_LIB", str(LATEST_LIB))
+    monkeypatch.setenv("SHIM_CANDIDATE_FLAGS", "unroll-threshold=150")
+    report = D.diffrun(VECTOR_ADD, ("reference", "candidate_lib"), bench=False)
+    assert report["ok"], json.dumps(report, indent=2)
+    (sid, used), = report["runs"]["candidate_lib"]["used"].items()
+    compare = json.loads((workdir / sid / "compare.json").read_text())
+    assert used == "candidate_lib" and compare["candidate_flags"] == "unroll-threshold=150"
+
+
+@gpu
+def test_session_key_ignores_source_locations(workdir, tmp_path):
+    # Moving the kernel down by a few lines changes only debug locations; the
+    # session (and any candidate stored in it) must stay the same.
+    shifted = tmp_path / "vector_add.py"
+    shifted.write_text("\n\n\n# shifted\n" + Path(VECTOR_ADD).read_text())
+    a = D.run_variant(VECTOR_ADD, "reference", bench=False)
+    b = D.run_variant(str(shifted), "reference", bench=False)
+    assert a["ok"] and b["ok"]
+    assert list(D.candidate_usage(a)) == list(D.candidate_usage(b))

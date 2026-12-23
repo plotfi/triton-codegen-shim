@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/plotfi/TRITON_AMD/triton/python/tutorials/10-block-scaled-matmul.py", line 756, in <module>
+    assert args.format == "mxfp4", "AMD tutorial only supports mxpf4 format currently"
+           ^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: AMD tutorial only supports mxpf4 format currently

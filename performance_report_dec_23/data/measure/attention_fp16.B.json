@@ -1,0 +1,84 @@
+{
+  "bench": "/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/benches/attention.py",
+  "trials": 5,
+  "rep": 200,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 5,
+      "median_ms": 0.9365670084953308,
+      "min_ms": 0.9330469965934753,
+      "max_ms": 0.9434080123901367,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_attn_fwd-gfx950-bf2de4db84ddcc81": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.9365670084953308,
+        0.936007022857666,
+        0.9388475120067596,
+        0.9330469965934753,
+        0.9434080123901367
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.9546480178833008,
+      "min_ms": 0.9430879950523376,
+      "max_ms": 0.9553280174732208,
+      "speedup_vs_pin": 0.9810600252142563,
+      "separated": false,
+      "used": {
+        "_attn_fwd-gfx950-bf2de4db84ddcc81": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.9553280174732208,
+        0.9430879950523376,
+        0.9546480178833008,
+        0.9432874917984009,
+        0.9546880125999451
+      ]
+    },
+    "patched": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.9508475065231323,
+      "min_ms": 0.945406973361969,
+      "max_ms": 0.9650480151176453,
+      "speedup_vs_pin": 0.9849812951815801,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-bf2de4db84ddcc81": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.9650480151176453,
+        0.9494070112705231,
+        0.9508475065231323,
+        0.9565880000591278,
+        0.945406973361969
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

@@ -1,0 +1,11 @@
+{"event":"compile","kernel":"_layer_norm_fwd_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_fwd_fused-gfx950-9590c6c09d45edbb","ts":1798059174.1144502,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_bwd_dx_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_bwd_dx_fused-gfx950-001d8b04d5af4935","ts":1798059174.4423108,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_bwd_dwdb","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_bwd_dwdb-gfx950-90daa7d0c41362f0","ts":1798059174.5218196,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_fwd_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_fwd_fused-gfx950-c04b963990a3f74a","ts":1798059175.0180578,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_bwd_dx_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_bwd_dx_fused-gfx950-d5c326153b6480ee","ts":1798059175.0808854,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_fwd_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_fwd_fused-gfx950-7c687750ee5e3020","ts":1798059176.122638,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_bwd_dx_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_bwd_dx_fused-gfx950-0ba01af4c1a1e21c","ts":1798059176.1829524,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_fwd_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_fwd_fused-gfx950-8f9c70e6d9dca70d","ts":1798059178.2527361,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_bwd_dx_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_bwd_dx_fused-gfx950-67295e30fad89916","ts":1798059178.3181703,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_fwd_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_fwd_fused-gfx950-b308b1207933ffcc","ts":1798059190.1361887,"used":"reference"}
+{"event":"compile","kernel":"_layer_norm_bwd_dx_fused","mode":"passthrough","pid":2588868,"processor":"gfx950","session":"_layer_norm_bwd_dx_fused-gfx950-29101466640725e9","ts":1798059190.2457001,"used":"reference"}

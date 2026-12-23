@@ -1,0 +1,40 @@
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-amdgpu-static/lib/libLLVMPasses.a
+[1548/1555] cd /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/tools/llc/lib && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="LLVMLlcDriver" -P /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-amdgpu-static/lib/libLLVMLlcDriver.a
+[1549/1555] cd /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/tools/llvm-exegesis/lib && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="LLVMExegesis" -P /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-amdgpu-static/lib/libLLVMExegesis.a
+[1550/1555] cd /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/tools/opt && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="LLVMOptDriver" -P /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-amdgpu-static/lib/libLLVMOptDriver.a
+[1552/1555] Linking CXX shared library lib/libLTO.so.24.0git
+[1553/1555] Creating library symlink lib/libLTO.so
+[1553/1555] cd /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/tools/lto && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="LTO" -P /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-amdgpu-static/lib/libLTO.so.24.0git
+-- Set non-toolchain portion of runtime path of "/home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-amdgpu-static/lib/libLTO.so.24.0git" to "$ORIGIN/../lib:$ORIGIN/../lib/"
+-- Up-to-date: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-amdgpu-static/lib/libLTO.so
+-- Up-to-date: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-amdgpu-static/include/llvm-c/lto.h
+[1554/1555] cd /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="llvm-libraries" -P /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-triton-amd-codegen
+ninja: Entering directory `/home/plotfi/TRITON_AMD/triton/llvm-project-base293/build-triton-amd-codegen'
+[1/5] Building CXX object CMakeFiles/triton_amd_codegen.dir/home/plotfi/TRITON_AMD/triton/lib/Tools/LLVMOptions.cpp.o
+[2/5] Building CXX object CMakeFiles/triton_amd_codegen.dir/DAGBuilder.cpp.o
+[3/5] Building CXX object CMakeFiles/triton_amd_codegen.dir/amdgpu_codegen.cc.o
+[4/5] Linking CXX shared library libtriton_amd_codegen.so
+[4/5] Install the project...
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-triton-amd-codegen/lib/libtriton_amd_codegen.so
+loaded OK, revision: bisect-77155f51b39f
+exports: triton_amdgpu_assemble triton_amdgpu_compile triton_amdgpu_free triton_amdgpu_revision triton_amdgpu_translate_mir_to_asm triton_amdgpu_translate_to_mir 
+
+export TRITON_AMD_CODEGEN_PATH=/home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-triton-amd-codegen/lib/libtriton_amd_codegen.so
+trial 1/3: pin=0.6094  cand=0.6387
+trial 2/3: pin=0.6121  cand=0.6407
+trial 3/3: pin=0.6081  cand=0.6386
+pin          median 0.6094 ms [0.6081..0.6121]  x1.000
+cand         median 0.6387 ms [0.6386..0.6407]  x0.954  SEPARATED  bit-identical

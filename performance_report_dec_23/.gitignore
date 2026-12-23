@@ -1,0 +1,2 @@
+# Logs here are report evidence (tutorial runs, agent transcripts, bisect steps).
+!*.log

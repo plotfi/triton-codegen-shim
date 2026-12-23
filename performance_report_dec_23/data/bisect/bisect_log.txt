@@ -1,0 +1,24 @@
+# bad: [0545f668f36af32b5c48eab17bebd40cc638ba63] [SPIR-V] Clamp the index of dynamic extractelement and insertelement (#250492)
+# good: [293a85c048f754b849829c7920846e4fbe5ab980] [AMDGPU] Implement AsyncMark Stages (#220442)
+git bisect start '0545f668f36a' '293a85c048f7' '--' 'llvm/lib/Target/AMDGPU' 'llvm/lib/CodeGen' 'llvm/include/llvm/CodeGen'
+# bad: [42de2e0c960958c55c6722b16c74e270f56baefe] [AMDGPU] Respect retained occupancy when comparing schedules
+git bisect bad 42de2e0c960958c55c6722b16c74e270f56baefe
+# good: [d6905d34813fb2f3407ae4868ad5c7053e782cff] RegisterCoalescer: Only shrink subranges in ShrinkMask after a join (#243348)
+git bisect good d6905d34813fb2f3407ae4868ad5c7053e782cff
+# bad: [a308eb6a8bd637934cd3356aef16e48adcd2a3a5] [GlobalISel][SelectionDAG] Use a wider multiply for udiv/urem by constants needing an extra magic bit (#240810)
+git bisect bad a308eb6a8bd637934cd3356aef16e48adcd2a3a5
+# bad: [fa21ccb4838c47bd43091c60aa1d968142c5ef77] [AMDGPU] Fix more MSVC signed/unsigned and shift warnings (#241461)
+git bisect bad fa21ccb4838c47bd43091c60aa1d968142c5ef77
+# bad: [95f23a1ae335e929987a99521ab7e3e08da54ba4] AMDGPU: Use LastSubtargetCache in getSubtargetImpl (#242560)
+git bisect bad 95f23a1ae335e929987a99521ab7e3e08da54ba4
+# good: [1e69c7f889d3b313a1a32265123e8bccda3f0814] [TTI] Add basic costs for llvm.{sshl,ushl}.sat (#241304)
+git bisect good 1e69c7f889d3b313a1a32265123e8bccda3f0814
+# bad: [5c101348eb1c8f680d4e07a5cfb6f9148904c08d] [AMDGPU] Add missing EXTLOAD/TRUNCSTORE legalization for v{5,6,7}f16 (#243383)
+git bisect bad 5c101348eb1c8f680d4e07a5cfb6f9148904c08d
+# bad: [77155f51b39fd81c73b61cbc8b88a2a2f17a2b83] [Aarch64] lower `VECTOR_SHUFFLE_VAR` to NEON `TBL` (#240480)
+git bisect bad 77155f51b39fd81c73b61cbc8b88a2a2f17a2b83
+# good: [7730245b648b1fd73653415ee161f73d0c69cf7d] [CodeGenPrepare][AMDGPU] Fold urem by constant of loop increment (#242110)
+git bisect good 7730245b648b1fd73653415ee161f73d0c69cf7d
+# bad: [523b615940fa85934f7339bddea93fb766331d9d] [AMDGPU] Only copy SGPR inputs of vector PHIs in SIFixSGPRCopies (#226213)
+git bisect bad 523b615940fa85934f7339bddea93fb766331d9d
+# first bad commit: [523b615940fa85934f7339bddea93fb766331d9d] [AMDGPU] Only copy SGPR inputs of vector PHIs in SIFixSGPRCopies (#226213)

@@ -1,0 +1,116 @@
+{
+  "bench": "benches/layernorm.py",
+  "trials": 5,
+  "rep": 300,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-layernorm-pin"
+      },
+      "trials": 5,
+      "median_ms": 0.04092000052332878,
+      "min_ms": 0.0408409982919693,
+      "max_ms": 0.04100000113248825,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_layer_norm_fwd_fused-gfx950-fd4a60e38504b7b8": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.04088100045919418,
+        0.04100000113248825,
+        0.04092099890112877,
+        0.04092000052332878,
+        0.0408409982919693
+      ]
+    },
+    "pin_bu": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-layernorm-pinbu",
+        "EXTRA_LLVM_FN_ATTRS": "amdgpu-post-ra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 0.0400799997150898,
+      "min_ms": 0.04004000127315521,
+      "max_ms": 0.04020100086927414,
+      "speedup_vs_pin": 1.0209581041469602,
+      "separated": true,
+      "used": {
+        "_layer_norm_fwd_fused-gfx950-e94dd42b7eec0072": "reference"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.04020100086927414,
+        0.040160998702049255,
+        0.0400409996509552,
+        0.04004000127315521,
+        0.0400799997150898
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-layernorm-tip",
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.04092099890112877,
+      "min_ms": 0.04035999998450279,
+      "max_ms": 0.04123999923467636,
+      "speedup_vs_pin": 0.9999756023111166,
+      "separated": false,
+      "used": {
+        "_layer_norm_fwd_fused-gfx950-fd4a60e38504b7b8": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.04116100072860718,
+        0.04123999923467636,
+        0.04092099890112877,
+        0.04035999998450279,
+        0.04035999998450279
+      ]
+    },
+    "tip_bu": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-layernorm-tipbu",
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so",
+        "EXTRA_LLVM_FN_ATTRS": "amdgpu-post-ra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 0.03991999849677086,
+      "min_ms": 0.039799999445676804,
+      "max_ms": 0.04052099958062172,
+      "speedup_vs_pin": 1.0250501519091693,
+      "separated": true,
+      "used": {
+        "_layer_norm_fwd_fused-gfx950-e94dd42b7eec0072": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.03991999849677086,
+        0.039799999445676804,
+        0.03991999849677086,
+        0.039921000599861145,
+        0.04052099958062172
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

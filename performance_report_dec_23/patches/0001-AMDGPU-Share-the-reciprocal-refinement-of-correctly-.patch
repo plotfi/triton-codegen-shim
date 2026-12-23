@@ -1,0 +1,651 @@
+From 5c8cc9cf447b66ee93f5a88f45c827a83958c21c Mon Sep 17 00:00:00 2001
+From: Puyan Lotfi <puyan@puyan.org>
+Date: Wed, 23 Dec 2026 13:15:28 -0800
+Subject: [PATCH] [AMDGPU] Share the reciprocal refinement of correctly rounded
+ f32 fdivs with a common denominator
+
+SITargetLowering::LowerFDIV32 expands every correctly rounded f32 fdiv n/d
+into ~11 VALU instructions (two v_div_scale, v_rcp, five fmas, v_div_fmas,
+v_div_fixup), serialized on VCC. Kernels that normalize a tensor by a
+broadcast value (softmax, attention epilogues, norms) emit many such fdivs
+with the same denominator.
+
+When n and d are normal with 2^-45 <= |n|, |d| <= 2^45, v_div_scale returns
+its first operand with VCC = 0, v_div_fmas is a plain fma and v_div_fixup
+returns its input, so the expansion reduces to a reciprocal refinement that
+depends only on d (rcp, 2 fmas) plus 5 operations per numerator. For a group
+of such fdivs in one block, AMDGPUCodeGenPrepare now emits that shared form,
+checks every operand's range (zero numerators are handled exactly), and
+branches to a block that recomputes the group with the original fdivs when
+any operand is out of range. Results are bit-identical to the existing
+expansion.
+
+Only applies with IEEE f32 denormals and outside strictfp functions.
+Controlled by -amdgpu-codegenprepare-shared-fdiv-min-group (default 2, 0
+disables). The legacy pass no longer claims to preserve all analyses when the
+transform is enabled, since it splits blocks.
+---
+ llvm/lib/Target/AMDGPU/AMDGPU.h               |   3 +-
+ .../Target/AMDGPU/AMDGPUCodeGenPrepare.cpp    | 144 ++++++++++++++-
+ llvm/lib/Target/AMDGPU/AMDGPUOptions.td       |   2 +
+ .../lib/Target/AMDGPU/AMDGPUTargetMachine.cpp |   6 +-
+ ...-codegenprepare-fdiv-shared-denominator.ll |  99 ++++++++++
+ llvm/test/CodeGen/AMDGPU/llc-pipeline.ll      |   8 +
+ llvm/test/CodeGen/AMDGPU/repeated-divisor.ll  | 173 +++++++++++++++---
+ 7 files changed, 404 insertions(+), 31 deletions(-)
+ create mode 100644 llvm/test/CodeGen/AMDGPU/amdgpu-codegenprepare-fdiv-shared-denominator.ll
+
+diff --git a/llvm/lib/Target/AMDGPU/AMDGPU.h b/llvm/lib/Target/AMDGPU/AMDGPU.h
+index 333c9ff8561e..2daadb9ef1ed 100644
+--- a/llvm/lib/Target/AMDGPU/AMDGPU.h
++++ b/llvm/lib/Target/AMDGPU/AMDGPU.h
+@@ -113,7 +113,8 @@ FunctionPass *createSIInsertWaitcntsPass();
+ 
+ FunctionPass *createAMDGPUImageIntrinsicOptimizerPass(const TargetMachine *);
+ ModulePass *createAMDGPURemoveIncompatibleFunctionsPass(const TargetMachine *);
+-FunctionPass *createAMDGPUCodeGenPreparePass(bool ExpandDiv64InIR);
++FunctionPass *createAMDGPUCodeGenPreparePass(bool ExpandDiv64InIR,
++                                             bool MayChangeCFG = false);
+ FunctionPass *createAMDGPULateCodeGenPrepareLegacyPass();
+ ModulePass *
+ createAMDGPULowerModuleLDSLegacyPass(const AMDGPUTargetMachine *TM = nullptr);
+diff --git a/llvm/lib/Target/AMDGPU/AMDGPUCodeGenPrepare.cpp b/llvm/lib/Target/AMDGPU/AMDGPUCodeGenPrepare.cpp
+index 8e5ad6815a04..568e25a77bd3 100644
+--- a/llvm/lib/Target/AMDGPU/AMDGPUCodeGenPrepare.cpp
++++ b/llvm/lib/Target/AMDGPU/AMDGPUCodeGenPrepare.cpp
+@@ -16,6 +16,7 @@
+ #include "AMDGPUMemoryUtils.h"
+ #include "AMDGPUTargetMachine.h"
+ #include "SIModeRegisterDefaults.h"
++#include "llvm/ADT/MapVector.h"
+ #include "llvm/Analysis/AssumptionCache.h"
+ #include "llvm/Analysis/ConstantFolding.h"
+ #include "llvm/Analysis/TargetLibraryInfo.h"
+@@ -216,6 +217,9 @@ public:
+ public:
+   bool visitFDiv(BinaryOperator &I);
+ 
++  bool shareFDivDenominators();
++  bool shareFDivGroup(Value *Den, ArrayRef<BinaryOperator *> Divs);
++
+   bool visitInstruction(Instruction &I) { return false; }
+   bool visitBinaryOperator(BinaryOperator &I);
+   bool visitLoadInst(LoadInst &I);
+@@ -238,8 +242,10 @@ public:
+ class AMDGPUCodeGenPrepare : public FunctionPass {
+ public:
+   static char ID;
+-  explicit AMDGPUCodeGenPrepare(bool ExpandDiv64InIR = false)
+-      : FunctionPass(ID), ExpandDiv64InIR(ExpandDiv64InIR) {}
++  explicit AMDGPUCodeGenPrepare(bool ExpandDiv64InIR = false,
++                                bool MayChangeCFG = false)
++      : FunctionPass(ID), ExpandDiv64InIR(ExpandDiv64InIR),
++        MayChangeCFG(MayChangeCFG) {}
+   void getAnalysisUsage(AnalysisUsage &AU) const override {
+     AU.addRequired<AssumptionCacheTracker>();
+     AU.addRequired<UniformityInfoWrapperPass>();
+@@ -247,7 +253,7 @@ public:
+     AU.addRequired<TargetTransformInfoWrapperPass>();
+ 
+     // FIXME: Division expansion needs to preserve the dominator tree.
+-    if (!ExpandDiv64InIR)
++    if (!ExpandDiv64InIR && !MayChangeCFG)
+       AU.setPreservesAll();
+   }
+   bool runOnFunction(Function &F) override;
+@@ -255,6 +261,7 @@ public:
+ 
+ private:
+   bool ExpandDiv64InIR;
++  bool MayChangeCFG;
+ };
+ 
+ } // end anonymous namespace
+@@ -278,6 +285,10 @@ bool AMDGPUCodeGenPrepareImpl::run() {
+       RecursivelyDeleteTriviallyDeadInstructions(I, TLI);
+   }
+ 
++  // Runs last: it splits blocks, and nothing after it may rely on the
++  // (now stale) uniformity or dominator information.
++  MadeChange |= shareFDivDenominators();
++
+   return MadeChange;
+ }
+ 
+@@ -972,6 +983,128 @@ bool AMDGPUCodeGenPrepareImpl::visitFDiv(BinaryOperator &FDiv) {
+   return true;
+ }
+ 
++// Correctly rounded f32 divisions that share a denominator.
++//
++// SITargetLowering::LowerFDIV32 expands every correctly rounded f32 fdiv n/d as
++//   ds = div_scale(d, d, n)   ns = div_scale(n, d, n)   r = rcp(ds)
++//   f0 = fma(-ds, r, 1.0)     f1 = fma(f0, r, r)
++//   m  = ns * f1              f2 = fma(-ds, m, ns)      f3 = fma(f2, f1, m)
++//   f4 = fma(-ds, f3, ns)     q  = div_fixup(div_fmas(f4, f1, f3, vcc), d, n)
++// i.e. ~11 VALU instructions per division, serialized on VCC. When n and d are
++// normal with 2^-45 <= |n|, |d| <= 2^45, v_div_scale returns its first operand
++// and clears VCC (exponent(n) - exponent(d) < 96, neither d, 1/d nor n/d is
++// denormal, and exponent(n) > 23), v_div_fmas is a plain fma, and v_div_fixup
++// returns its input. The result is then exactly
++//   f1(d) once per denominator, and per numerator
++//   m = n * f1, f2 = fma(-d, m, n), f3 = fma(f2, f1, m), f4 = fma(-d, f3, n),
++//   q = fma(f4, f1, f3).
++// A zero numerator divided by such a d is the correctly signed zero n * d.
++//
++// For a group of such fdivs in one block this emits the shared form, checks
++// that every operand is in range, and branches to a block recomputing the whole
++// group with the original fdivs when any is not (normally never taken).
++bool AMDGPUCodeGenPrepareImpl::shareFDivDenominators() {
++  const unsigned MinGroup = CLOpts.codegenprepare_shared_fdiv_min_group;
++  if (MinGroup < 2 || !CLOpts.codegenprepare_fdiv_expansion)
++    return false;
++  // With flushed or dynamic f32 denormals LowerFDIV32 switches the denormal
++  // mode around the expansion, and the identities above do not hold.
++  if (SIModeRegisterDefaults(F, ST).FP32Denormals != DenormalMode::getIEEE() ||
++      F.hasFnAttribute(Attribute::StrictFP))
++    return false;
++
++  bool Changed = false;
++  SmallVector<BasicBlock *, 16> Worklist(llvm::make_pointer_range(F));
++  while (!Worklist.empty()) {
++    BasicBlock *BB = Worklist.pop_back_val();
++    MapVector<Value *, SmallVector<BinaryOperator *, 8>> Groups;
++    for (Instruction &I : *BB) {
++      auto *Div = dyn_cast<BinaryOperator>(&I);
++      if (!Div || Div->getOpcode() != Instruction::FDiv ||
++          !Div->getType()->isFloatTy() || Div->getFastMathFlags().any() ||
++          cast<FPMathOperator>(Div)->getFPAccuracy() != 0.0f)
++        continue;
++      Groups[Div->getOperand(1)].push_back(Div);
++    }
++    for (auto &[Den, Divs] : Groups) {
++      if (Divs.size() < MinGroup || !shareFDivGroup(Den, Divs))
++        continue;
++      Changed = FlowChanged = true;
++      // BB now ends at the new branch; rescan it and the split-off tail.
++      Worklist.push_back(BB);
++      Worklist.push_back(BB->getTerminator()->getSuccessor(1));
++      break;
++    }
++  }
++  return Changed;
++}
++
++bool AMDGPUCodeGenPrepareImpl::shareFDivGroup(Value *Den,
++                                              ArrayRef<BinaryOperator *> Divs) {
++  BinaryOperator *Last = Divs.back();
++  // Every result must be used only after the last division of the group, where
++  // the shared values become available.
++  for (BinaryOperator *Div : Divs)
++    for (User *U : Div->users()) {
++      auto *UI = cast<Instruction>(U);
++      if (UI->getParent() == Last->getParent() && !Last->comesBefore(UI))
++        return false;
++    }
++
++  BasicBlock *Head = Last->getParent();
++  IRBuilder<> B(Last->getNextNode());
++  B.SetCurrentDebugLocation(Last->getDebugLoc());
++  Type *F32 = B.getFloatTy();
++  auto Fma = [&](Value *A, Value *X, Value *C) {
++    return B.CreateIntrinsic(Intrinsic::fma, {F32}, {A, X, C});
++  };
++  // 2^-45 <= |X| <= 2^45; false for zero, denormals, infinities and NaN.
++  auto InRange = [&](Value *X) {
++    Value *Abs = B.CreateUnaryIntrinsic(Intrinsic::fabs, X);
++    return B.CreateAnd(B.CreateFCmpOGE(Abs, ConstantFP::get(F32, 0x1p-45)),
++                       B.CreateFCmpOLE(Abs, ConstantFP::get(F32, 0x1p+45)));
++  };
++
++  Value *NegDen = B.CreateFNeg(Den);
++  Value *Rcp = B.CreateUnaryIntrinsic(Intrinsic::amdgcn_rcp, Den);
++  Value *F0 = Fma(NegDen, Rcp, ConstantFP::get(F32, 1.0));
++  Value *F1 = Fma(F0, Rcp, Rcp);
++  Value *AllInRange = InRange(Den);
++  SmallVector<Value *, 16> Fast;
++  for (BinaryOperator *Div : Divs) {
++    Value *Num = Div->getOperand(0);
++    Value *M = B.CreateFMul(Num, F1);
++    Value *F2 = Fma(NegDen, M, Num);
++    Value *F3 = Fma(F2, F1, M);
++    Value *F4 = Fma(NegDen, F3, Num);
++    Value *Q = Fma(F4, F1, F3);
++    Value *IsZero = B.CreateFCmpOEQ(Num, ConstantFP::getZero(F32));
++    Fast.push_back(B.CreateSelect(IsZero, B.CreateFMul(Num, Den), Q));
++    AllInRange = B.CreateAnd(AllInRange, B.CreateOr(IsZero, InRange(Num)));
++  }
++
++  Instruction *SplitPt = &*B.GetInsertPoint();
++  Instruction *SlowTerm = SplitBlockAndInsertIfThen(
++      B.CreateNot(AllInRange), SplitPt, /*Unreachable=*/false);
++  BasicBlock *Slow = SlowTerm->getParent();
++  BasicBlock *Tail = SplitPt->getParent();
++  Slow->setName("fdiv.shared.slow");
++  Tail->setName("fdiv.shared.join");
++
++  IRBuilder<> SlowB(SlowTerm);
++  IRBuilder<> JoinB(&Tail->front());
++  for (auto [Div, Q] : zip(Divs, Fast)) {
++    Instruction *Precise = SlowB.Insert(Div->clone());
++    PHINode *Phi = JoinB.CreatePHI(F32, 2);
++    Phi->addIncoming(Q, Head);
++    Phi->addIncoming(Precise, Slow);
++    Div->replaceAllUsesWith(Phi);
++    Phi->takeName(Div);
++    Div->eraseFromParent();
++  }
++  return true;
++}
++
+ static std::pair<Value*, Value*> getMul64(IRBuilder<> &Builder,
+                                           Value *LHS, Value *RHS) {
+   Type *I32Ty = Builder.getInt32Ty();
+@@ -2659,6 +2792,7 @@ bool AMDGPUCodeGenPrepareImpl::visitSaturatingAdd(IntrinsicInst &I) {
+ 
+ char AMDGPUCodeGenPrepare::ID = 0;
+ 
+-FunctionPass *llvm::createAMDGPUCodeGenPreparePass(bool ExpandDiv64InIR) {
+-  return new AMDGPUCodeGenPrepare(ExpandDiv64InIR);
++FunctionPass *llvm::createAMDGPUCodeGenPreparePass(bool ExpandDiv64InIR,
++                                                   bool MayChangeCFG) {
++  return new AMDGPUCodeGenPrepare(ExpandDiv64InIR, MayChangeCFG);
+ }
+diff --git a/llvm/lib/Target/AMDGPU/AMDGPUOptions.td b/llvm/lib/Target/AMDGPU/AMDGPUOptions.td
+index 7758530fbab8..c04637c16aa8 100644
+--- a/llvm/lib/Target/AMDGPU/AMDGPUOptions.td
++++ b/llvm/lib/Target/AMDGPU/AMDGPUOptions.td
+@@ -38,6 +38,8 @@ defm : BoolField<"amdgpu-codegenprepare-expand-div64", "false",
+ // Disabled to better test the backend implementations of fdiv.
+ defm : BoolField<"amdgpu-codegenprepare-fdiv-expansion", "true",
+   "Expand floating point division in AMDGPUCodeGenPrepare">;
++defm : ValueField<"amdgpu-codegenprepare-shared-fdiv-min-group", "unsigned", "2",
++  "Minimum number of correctly rounded f32 fdivs sharing a denominator in a block for which the reciprocal refinement is computed once (0 disables)">;
+ defm : BoolField<"amdgpu-codegenprepare-force-break-large-phis", "false",
+   "For testing purposes, always break large PHIs even if it isn't profitable">;
+ // Disabled to leave all integer division operations as they are. This
+diff --git a/llvm/lib/Target/AMDGPU/AMDGPUTargetMachine.cpp b/llvm/lib/Target/AMDGPU/AMDGPUTargetMachine.cpp
+index 1a3043449bdc..3f94f9b67f20 100644
+--- a/llvm/lib/Target/AMDGPU/AMDGPUTargetMachine.cpp
++++ b/llvm/lib/Target/AMDGPU/AMDGPUTargetMachine.cpp
+@@ -1452,8 +1452,10 @@ void AMDGPUPassConfig::addIRPasses() {
+ 
+     if (TM.getTargetTriple().isAMDGCN()) {
+       // TODO: May want to move later or split into an early and late one.
+-      addPass(
+-          createAMDGPUCodeGenPreparePass(CLOpts.codegenprepare_expand_div64));
++      addPass(createAMDGPUCodeGenPreparePass(
++          CLOpts.codegenprepare_expand_div64,
++          CLOpts.codegenprepare_fdiv_expansion &&
++              CLOpts.codegenprepare_shared_fdiv_min_group >= 2));
+     }
+ 
+     // Try to hoist loop invariant parts of divisions AMDGPUCodeGenPrepare may
+diff --git a/llvm/test/CodeGen/AMDGPU/amdgpu-codegenprepare-fdiv-shared-denominator.ll b/llvm/test/CodeGen/AMDGPU/amdgpu-codegenprepare-fdiv-shared-denominator.ll
+new file mode 100644
+index 000000000000..24d4053cadd5
+--- /dev/null
++++ b/llvm/test/CodeGen/AMDGPU/amdgpu-codegenprepare-fdiv-shared-denominator.ll
+@@ -0,0 +1,99 @@
++; RUN: opt -S -mtriple=amdgcn-amd-amdhsa -mcpu=gfx950 -passes=amdgpu-codegenprepare %s | FileCheck %s
++; RUN: opt -S -mtriple=amdgcn-amd-amdhsa -mcpu=gfx950 -passes=amdgpu-codegenprepare -amdgpu-codegenprepare-shared-fdiv-min-group=0 %s | FileCheck --check-prefix=OFF %s
++; RUN: llc -mtriple=amdgcn-amd-amdhsa -mcpu=gfx950 < %s | FileCheck --check-prefix=ISA %s
++
++; Correctly rounded f32 fdivs sharing a denominator: the reciprocal refinement
++; is computed once, each quotient takes the fma correction steps, and a guarded
++; branch falls back to the original fdivs when an operand is out of range.
++
++; CHECK-LABEL: define amdgpu_kernel void @shared(
++; CHECK:         [[NEG:%.*]] = fneg float %d
++; CHECK-NEXT:    [[RCP:%.*]] = call float @llvm.amdgcn.rcp.f32(float %d)
++; CHECK-NEXT:    [[F0:%.*]] = call float @llvm.fma.f32(float [[NEG]], float [[RCP]], float 1.000000e+00)
++; CHECK-NEXT:    [[F1:%.*]] = call float @llvm.fma.f32(float [[F0]], float [[RCP]], float [[RCP]])
++; CHECK:         [[M0:%.*]] = fmul float %a, [[F1]]
++; CHECK-NEXT:    [[A2:%.*]] = call float @llvm.fma.f32(float [[NEG]], float [[M0]], float %a)
++; CHECK-NEXT:    [[A3:%.*]] = call float @llvm.fma.f32(float [[A2]], float [[F1]], float [[M0]])
++; CHECK-NEXT:    [[A4:%.*]] = call float @llvm.fma.f32(float [[NEG]], float [[A3]], float %a)
++; CHECK-NEXT:    [[QA:%.*]] = call float @llvm.fma.f32(float [[A4]], float [[F1]], float [[A3]])
++; CHECK:         br i1 {{%.*}}, label %fdiv.shared.slow, label %fdiv.shared.join
++; CHECK:       fdiv.shared.slow:
++; CHECK-NEXT:    [[SA:%.*]] = fdiv float %a, %d
++; CHECK-NEXT:    [[SB:%.*]] = fdiv float %b, %d
++; CHECK-NEXT:    br label %fdiv.shared.join
++; CHECK:       fdiv.shared.join:
++; CHECK-NEXT:    %q0 = phi float [ {{%.*}}, {{%.*}} ], [ [[SA]], %fdiv.shared.slow ]
++; CHECK-NEXT:    %q1 = phi float [ {{%.*}}, {{%.*}} ], [ [[SB]], %fdiv.shared.slow ]
++; CHECK:         store float %q0
++; CHECK:         store float %q1
++
++; OFF-LABEL: define amdgpu_kernel void @shared(
++; OFF-NOT:     llvm.amdgcn.rcp
++; OFF:         %q0 = fdiv float %a, %d
++; OFF-NEXT:    %q1 = fdiv float %b, %d
++
++; The fast path is one v_rcp_f32 plus fmas; the guarded block keeps the full
++; v_div_scale/v_div_fmas/v_div_fixup expansion.
++; ISA-LABEL: shared:
++; ISA:         ; %fdiv.shared.slow
++; ISA-COUNT-2: v_div_fixup_f32
++; ISA:         ; %fdiv.shared.join
++; ISA-LABEL: .Lfunc_end0:
++define amdgpu_kernel void @shared(ptr addrspace(1) %out, float %a, float %b, float %d) {
++  %q0 = fdiv float %a, %d
++  %q1 = fdiv float %b, %d
++  store float %q0, ptr addrspace(1) %out
++  %p1 = getelementptr float, ptr addrspace(1) %out, i64 1
++  store float %q1, ptr addrspace(1) %p1
++  ret void
++}
++
++; A single division is left to codegen.
++; CHECK-LABEL: define float @single(
++; CHECK-NEXT:    %q = fdiv float %a, %d
++; CHECK-NEXT:    ret float %q
++define float @single(float %a, float %d) {
++  %q = fdiv float %a, %d
++  ret float %q
++}
++
++; A result used before the last division of the group is not transformed.
++; CHECK-LABEL: define void @early_use(
++; CHECK-NOT:     llvm.amdgcn.rcp
++; CHECK:         %q0 = fdiv float %a, %d
++; CHECK:         %q1 = fdiv float %b, %d
++define void @early_use(ptr addrspace(1) %out, float %a, float %b, float %d) {
++  %q0 = fdiv float %a, %d
++  store float %q0, ptr addrspace(1) %out
++  %q1 = fdiv float %b, %d
++  %p1 = getelementptr float, ptr addrspace(1) %out, i64 1
++  store float %q1, ptr addrspace(1) %p1
++  ret void
++}
++
++; Relaxed divisions are handled elsewhere.
++; CHECK-LABEL: define void @arcp(
++; CHECK-NOT:     llvm.amdgcn.rcp.f32(float %d)
++; CHECK-NOT:     fdiv.shared
++define void @arcp(ptr addrspace(1) %out, float %a, float %b, float %d) {
++  %q0 = fdiv arcp float %a, %d
++  %q1 = fdiv arcp float %b, %d
++  store float %q0, ptr addrspace(1) %out
++  %p1 = getelementptr float, ptr addrspace(1) %out, i64 1
++  store float %q1, ptr addrspace(1) %p1
++  ret void
++}
++
++; Flushed f32 denormals change the expansion, so nothing is shared.
++; CHECK-LABEL: define void @ftz(
++; CHECK-NOT:     fdiv.shared
++define void @ftz(ptr addrspace(1) %out, float %a, float %b, float %d) #0 {
++  %q0 = fdiv float %a, %d
++  %q1 = fdiv float %b, %d
++  store float %q0, ptr addrspace(1) %out
++  %p1 = getelementptr float, ptr addrspace(1) %out, i64 1
++  store float %q1, ptr addrspace(1) %p1
++  ret void
++}
++
++attributes #0 = { denormal_fpenv(float: preservesign) }
+diff --git a/llvm/test/CodeGen/AMDGPU/llc-pipeline.ll b/llvm/test/CodeGen/AMDGPU/llc-pipeline.ll
+index 5e56b8e22744..f912f1534bfd 100644
+--- a/llvm/test/CodeGen/AMDGPU/llc-pipeline.ll
++++ b/llvm/test/CodeGen/AMDGPU/llc-pipeline.ll
+@@ -212,7 +212,9 @@
+ ; GCN-O1-NEXT:      Cycle Info Analysis
+ ; GCN-O1-NEXT:      Uniformity Analysis
+ ; GCN-O1-NEXT:      AMDGPU IR optimizations
++; GCN-O1-NEXT:      Dominator Tree Construction
+ ; GCN-O1-NEXT:      Basic Alias Analysis (stateless AA impl)
++; GCN-O1-NEXT:      Natural Loop Information
+ ; GCN-O1-NEXT:      Canonicalize natural loops
+ ; GCN-O1-NEXT:      Scalar Evolution Analysis
+ ; GCN-O1-NEXT:      Loop Pass Manager
+@@ -522,7 +524,9 @@
+ ; GCN-O1-OPTS-NEXT:      Cycle Info Analysis
+ ; GCN-O1-OPTS-NEXT:      Uniformity Analysis
+ ; GCN-O1-OPTS-NEXT:      AMDGPU IR optimizations
++; GCN-O1-OPTS-NEXT:      Dominator Tree Construction
+ ; GCN-O1-OPTS-NEXT:      Basic Alias Analysis (stateless AA impl)
++; GCN-O1-OPTS-NEXT:      Natural Loop Information
+ ; GCN-O1-OPTS-NEXT:      Canonicalize natural loops
+ ; GCN-O1-OPTS-NEXT:      Scalar Evolution Analysis
+ ; GCN-O1-OPTS-NEXT:      Loop Pass Manager
+@@ -841,9 +845,11 @@
+ ; GCN-O2-NEXT:      Cycle Info Analysis
+ ; GCN-O2-NEXT:      Uniformity Analysis
+ ; GCN-O2-NEXT:      AMDGPU IR optimizations
++; GCN-O2-NEXT:      Dominator Tree Construction
+ ; GCN-O2-NEXT:      Basic Alias Analysis (stateless AA impl)
+ ; GCN-O2-NEXT:      Function Alias Analysis Results
+ ; GCN-O2-NEXT:      Memory SSA
++; GCN-O2-NEXT:      Natural Loop Information
+ ; GCN-O2-NEXT:      Canonicalize natural loops
+ ; GCN-O2-NEXT:      LCSSA Verifier
+ ; GCN-O2-NEXT:      Loop-Closed SSA Form Pass
+@@ -1178,9 +1184,11 @@
+ ; GCN-O3-NEXT:      Cycle Info Analysis
+ ; GCN-O3-NEXT:      Uniformity Analysis
+ ; GCN-O3-NEXT:      AMDGPU IR optimizations
++; GCN-O3-NEXT:      Dominator Tree Construction
+ ; GCN-O3-NEXT:      Basic Alias Analysis (stateless AA impl)
+ ; GCN-O3-NEXT:      Function Alias Analysis Results
+ ; GCN-O3-NEXT:      Memory SSA
++; GCN-O3-NEXT:      Natural Loop Information
+ ; GCN-O3-NEXT:      Canonicalize natural loops
+ ; GCN-O3-NEXT:      LCSSA Verifier
+ ; GCN-O3-NEXT:      Loop-Closed SSA Form Pass
+diff --git a/llvm/test/CodeGen/AMDGPU/repeated-divisor.ll b/llvm/test/CodeGen/AMDGPU/repeated-divisor.ll
+index ce3f352af574..1b9b87aa2202 100644
+--- a/llvm/test/CodeGen/AMDGPU/repeated-divisor.ll
++++ b/llvm/test/CodeGen/AMDGPU/repeated-divisor.ll
+@@ -8,33 +8,111 @@ define <2 x float> @v_repeat_divisor_f32_x2(float %x, float %y, float %D) #0 {
+ ; GFX6-LABEL: v_repeat_divisor_f32_x2:
+ ; GFX6:       ; %bb.0:
+ ; GFX6-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
+-; GFX6-NEXT:    v_div_scale_f32 v3, s[4:5], v2, v2, v0
++; GFX6-NEXT:    v_rcp_f32_e32 v3, v2
++; GFX6-NEXT:    s_mov_b32 s10, 0x29000000
++; GFX6-NEXT:    s_mov_b32 s11, 0x56000000
++; GFX6-NEXT:    v_cmp_ge_f32_e64 s[4:5], |v2|, s10
++; GFX6-NEXT:    v_fma_f32 v4, -v2, v3, 1.0
++; GFX6-NEXT:    v_fma_f32 v4, v4, v3, v3
++; GFX6-NEXT:    v_mul_f32_e32 v3, v0, v4
++; GFX6-NEXT:    v_fma_f32 v5, -v2, v3, v0
++; GFX6-NEXT:    v_fma_f32 v3, v5, v4, v3
++; GFX6-NEXT:    v_cmp_le_f32_e64 s[6:7], |v2|, s11
++; GFX6-NEXT:    v_fma_f32 v5, -v2, v3, v0
++; GFX6-NEXT:    s_and_b64 s[4:5], s[4:5], s[6:7]
++; GFX6-NEXT:    v_fma_f32 v3, v5, v4, v3
++; GFX6-NEXT:    v_mul_f32_e32 v5, v0, v2
++; GFX6-NEXT:    v_cmp_eq_f32_e32 vcc, 0, v0
++; GFX6-NEXT:    v_cmp_ge_f32_e64 s[6:7], |v0|, s10
++; GFX6-NEXT:    v_cmp_le_f32_e64 s[8:9], |v0|, s11
++; GFX6-NEXT:    v_cndmask_b32_e32 v3, v3, v5, vcc
++; GFX6-NEXT:    s_and_b64 s[6:7], s[6:7], s[8:9]
++; GFX6-NEXT:    v_mul_f32_e32 v5, v1, v4
++; GFX6-NEXT:    s_or_b64 s[6:7], vcc, s[6:7]
++; GFX6-NEXT:    v_fma_f32 v6, -v2, v5, v1
++; GFX6-NEXT:    s_and_b64 s[4:5], s[4:5], s[6:7]
++; GFX6-NEXT:    v_fma_f32 v5, v6, v4, v5
++; GFX6-NEXT:    v_cmp_ge_f32_e64 s[6:7], |v1|, s10
++; GFX6-NEXT:    v_cmp_le_f32_e64 s[8:9], |v1|, s11
++; GFX6-NEXT:    v_fma_f32 v6, -v2, v5, v1
++; GFX6-NEXT:    v_cmp_eq_f32_e32 vcc, 0, v1
++; GFX6-NEXT:    s_and_b64 s[6:7], s[6:7], s[8:9]
++; GFX6-NEXT:    v_fma_f32 v4, v6, v4, v5
++; GFX6-NEXT:    v_mul_f32_e32 v5, v1, v2
++; GFX6-NEXT:    s_or_b64 s[6:7], vcc, s[6:7]
++; GFX6-NEXT:    v_cndmask_b32_e32 v4, v4, v5, vcc
++; GFX6-NEXT:    s_nand_b64 s[6:7], s[4:5], s[6:7]
++; GFX6-NEXT:    s_and_saveexec_b64 s[4:5], s[6:7]
++; GFX6-NEXT:    s_cbranch_execz .LBB0_2
++; GFX6-NEXT:  ; %bb.1: ; %fdiv.shared.slow
++; GFX6-NEXT:    v_div_scale_f32 v3, s[6:7], v2, v2, v0
+ ; GFX6-NEXT:    v_rcp_f32_e32 v4, v3
+ ; GFX6-NEXT:    v_div_scale_f32 v5, vcc, v0, v2, v0
+-; GFX6-NEXT:    v_fma_f32 v6, -v3, v4, 1.0
+-; GFX6-NEXT:    v_fma_f32 v4, v6, v4, v4
+-; GFX6-NEXT:    v_mul_f32_e32 v6, v5, v4
+-; GFX6-NEXT:    v_fma_f32 v7, -v3, v6, v5
+-; GFX6-NEXT:    v_fma_f32 v6, v7, v4, v6
+-; GFX6-NEXT:    v_fma_f32 v3, -v3, v6, v5
+-; GFX6-NEXT:    v_div_scale_f32 v5, s[4:5], v2, v2, v1
+-; GFX6-NEXT:    v_rcp_f32_e32 v7, v5
+-; GFX6-NEXT:    v_div_fmas_f32 v3, v3, v4, v6
+-; GFX6-NEXT:    v_div_fixup_f32 v0, v3, v2, v0
++; GFX6-NEXT:    v_div_scale_f32 v6, s[6:7], v2, v2, v1
++; GFX6-NEXT:    v_rcp_f32_e32 v7, v6
++; GFX6-NEXT:    v_fma_f32 v8, -v3, v4, 1.0
++; GFX6-NEXT:    v_fma_f32 v4, v8, v4, v4
++; GFX6-NEXT:    v_mul_f32_e32 v8, v5, v4
++; GFX6-NEXT:    v_fma_f32 v9, -v3, v8, v5
++; GFX6-NEXT:    v_fma_f32 v8, v9, v4, v8
++; GFX6-NEXT:    v_fma_f32 v3, -v3, v8, v5
++; GFX6-NEXT:    v_div_fmas_f32 v3, v3, v4, v8
++; GFX6-NEXT:    v_div_fixup_f32 v3, v3, v2, v0
++; GFX6-NEXT:    v_fma_f32 v0, -v6, v7, 1.0
++; GFX6-NEXT:    v_fma_f32 v0, v0, v7, v7
+ ; GFX6-NEXT:    v_div_scale_f32 v4, vcc, v1, v2, v1
+-; GFX6-NEXT:    v_fma_f32 v3, -v5, v7, 1.0
+-; GFX6-NEXT:    v_fma_f32 v3, v3, v7, v7
+-; GFX6-NEXT:    v_mul_f32_e32 v6, v4, v3
+-; GFX6-NEXT:    v_fma_f32 v7, -v5, v6, v4
+-; GFX6-NEXT:    v_fma_f32 v6, v7, v3, v6
+-; GFX6-NEXT:    v_fma_f32 v4, -v5, v6, v4
+-; GFX6-NEXT:    v_div_fmas_f32 v3, v4, v3, v6
+-; GFX6-NEXT:    v_div_fixup_f32 v1, v3, v2, v1
++; GFX6-NEXT:    v_mul_f32_e32 v5, v4, v0
++; GFX6-NEXT:    v_fma_f32 v7, -v6, v5, v4
++; GFX6-NEXT:    v_fma_f32 v5, v7, v0, v5
++; GFX6-NEXT:    v_fma_f32 v4, -v6, v5, v4
++; GFX6-NEXT:    v_div_fmas_f32 v0, v4, v0, v5
++; GFX6-NEXT:    v_div_fixup_f32 v4, v0, v2, v1
++; GFX6-NEXT:  .LBB0_2: ; %fdiv.shared.join
++; GFX6-NEXT:    s_or_b64 exec, exec, s[4:5]
++; GFX6-NEXT:    v_mov_b32_e32 v0, v3
++; GFX6-NEXT:    v_mov_b32_e32 v1, v4
+ ; GFX6-NEXT:    s_setpc_b64 s[30:31]
+ ;
+ ; GFX9-LABEL: v_repeat_divisor_f32_x2:
+ ; GFX9:       ; %bb.0:
+ ; GFX9-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
++; GFX9-NEXT:    v_rcp_f32_e32 v3, v2
++; GFX9-NEXT:    s_mov_b32 s10, 0x29000000
++; GFX9-NEXT:    s_mov_b32 s11, 0x56000000
++; GFX9-NEXT:    v_cmp_ge_f32_e64 s[4:5], |v2|, s10
++; GFX9-NEXT:    v_fma_f32 v4, -v2, v3, 1.0
++; GFX9-NEXT:    v_fma_f32 v4, v4, v3, v3
++; GFX9-NEXT:    v_mul_f32_e32 v3, v0, v4
++; GFX9-NEXT:    v_fma_f32 v5, -v2, v3, v0
++; GFX9-NEXT:    v_fma_f32 v3, v5, v4, v3
++; GFX9-NEXT:    v_cmp_le_f32_e64 s[6:7], |v2|, s11
++; GFX9-NEXT:    v_fma_f32 v5, -v2, v3, v0
++; GFX9-NEXT:    s_and_b64 s[4:5], s[4:5], s[6:7]
++; GFX9-NEXT:    v_fma_f32 v3, v5, v4, v3
++; GFX9-NEXT:    v_mul_f32_e32 v5, v0, v2
++; GFX9-NEXT:    v_cmp_eq_f32_e32 vcc, 0, v0
++; GFX9-NEXT:    v_cmp_ge_f32_e64 s[6:7], |v0|, s10
++; GFX9-NEXT:    v_cmp_le_f32_e64 s[8:9], |v0|, s11
++; GFX9-NEXT:    v_cndmask_b32_e32 v3, v3, v5, vcc
++; GFX9-NEXT:    s_and_b64 s[6:7], s[6:7], s[8:9]
++; GFX9-NEXT:    v_mul_f32_e32 v5, v1, v4
++; GFX9-NEXT:    s_or_b64 s[6:7], vcc, s[6:7]
++; GFX9-NEXT:    v_fma_f32 v6, -v2, v5, v1
++; GFX9-NEXT:    s_and_b64 s[4:5], s[4:5], s[6:7]
++; GFX9-NEXT:    v_fma_f32 v5, v6, v4, v5
++; GFX9-NEXT:    v_cmp_ge_f32_e64 s[6:7], |v1|, s10
++; GFX9-NEXT:    v_cmp_le_f32_e64 s[8:9], |v1|, s11
++; GFX9-NEXT:    v_fma_f32 v6, -v2, v5, v1
++; GFX9-NEXT:    v_cmp_eq_f32_e32 vcc, 0, v1
++; GFX9-NEXT:    s_and_b64 s[6:7], s[6:7], s[8:9]
++; GFX9-NEXT:    v_fma_f32 v4, v6, v4, v5
++; GFX9-NEXT:    v_mul_f32_e32 v5, v1, v2
++; GFX9-NEXT:    s_or_b64 s[6:7], vcc, s[6:7]
++; GFX9-NEXT:    v_cndmask_b32_e32 v4, v4, v5, vcc
++; GFX9-NEXT:    s_nand_b64 s[4:5], s[4:5], s[6:7]
++; GFX9-NEXT:    s_and_saveexec_b64 s[6:7], s[4:5]
++; GFX9-NEXT:    s_cbranch_execz .LBB0_2
++; GFX9-NEXT:  ; %bb.1: ; %fdiv.shared.slow
+ ; GFX9-NEXT:    v_div_scale_f32 v3, s[4:5], v2, v2, v0
+ ; GFX9-NEXT:    v_div_scale_f32 v4, s[4:5], v2, v2, v1
+ ; GFX9-NEXT:    v_div_scale_f32 v5, vcc, v0, v2, v0
+@@ -56,13 +134,58 @@ define <2 x float> @v_repeat_divisor_f32_x2(float %x, float %y, float %D) #0 {
+ ; GFX9-NEXT:    v_div_fmas_f32 v3, v3, v7, v9
+ ; GFX9-NEXT:    s_mov_b64 vcc, s[4:5]
+ ; GFX9-NEXT:    v_div_fmas_f32 v4, v4, v8, v10
+-; GFX9-NEXT:    v_div_fixup_f32 v0, v3, v2, v0
+-; GFX9-NEXT:    v_div_fixup_f32 v1, v4, v2, v1
++; GFX9-NEXT:    v_div_fixup_f32 v3, v3, v2, v0
++; GFX9-NEXT:    v_div_fixup_f32 v4, v4, v2, v1
++; GFX9-NEXT:  .LBB0_2: ; %fdiv.shared.join
++; GFX9-NEXT:    s_or_b64 exec, exec, s[6:7]
++; GFX9-NEXT:    v_mov_b32_e32 v0, v3
++; GFX9-NEXT:    v_mov_b32_e32 v1, v4
+ ; GFX9-NEXT:    s_setpc_b64 s[30:31]
+ ;
+ ; GFX11-LABEL: v_repeat_divisor_f32_x2:
+ ; GFX11:       ; %bb.0:
+ ; GFX11-NEXT:    s_waitcnt vmcnt(0) expcnt(0) lgkmcnt(0)
++; GFX11-NEXT:    v_rcp_f32_e32 v3, v2
++; GFX11-NEXT:    v_cmp_ge_f32_e64 s0, |v2|, 0x29000000
++; GFX11-NEXT:    v_cmp_le_f32_e64 s1, |v2|, 0x56000000
++; GFX11-NEXT:    v_cmp_ge_f32_e64 s2, |v0|, 0x29000000
++; GFX11-NEXT:    v_cmp_le_f32_e64 s3, |v0|, 0x56000000
++; GFX11-NEXT:    v_cmp_ge_f32_e64 s4, |v1|, 0x29000000
++; GFX11-NEXT:    v_cmp_le_f32_e64 s5, |v1|, 0x56000000
++; GFX11-NEXT:    v_cmp_eq_f32_e32 vcc_lo, 0, v0
++; GFX11-NEXT:    s_and_b32 s1, s0, s1
++; GFX11-NEXT:    v_cmp_eq_f32_e64 s0, 0, v1
++; GFX11-NEXT:    v_fma_f32 v4, -v2, v3, 1.0
++; GFX11-NEXT:    s_and_b32 s2, s2, s3
++; GFX11-NEXT:    s_and_b32 s3, s4, s5
++; GFX11-NEXT:    s_or_b32 s2, vcc_lo, s2
++; GFX11-NEXT:    v_mul_f32_e32 v8, v0, v2
++; GFX11-NEXT:    v_fmac_f32_e32 v3, v4, v3
++; GFX11-NEXT:    s_and_b32 s1, s1, s2
++; GFX11-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(NEXT) | instid1(VALU_DEP_1)
++; GFX11-NEXT:    v_mul_f32_e32 v4, v0, v3
++; GFX11-NEXT:    v_fma_f32 v6, -v2, v4, v0
++; GFX11-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_2) | instid1(VALU_DEP_1)
++; GFX11-NEXT:    v_fmac_f32_e32 v4, v6, v3
++; GFX11-NEXT:    v_mul_f32_e32 v6, v1, v2
++; GFX11-NEXT:    v_mul_f32_e32 v5, v1, v3
++; GFX11-NEXT:    v_fma_f32 v7, -v2, v5, v1
++; GFX11-NEXT:    s_delay_alu instid0(VALU_DEP_1) | instskip(SKIP_1) | instid1(VALU_DEP_2)
++; GFX11-NEXT:    v_fmac_f32_e32 v5, v7, v3
++; GFX11-NEXT:    v_fma_f32 v7, -v2, v4, v0
++; GFX11-NEXT:    v_fma_f32 v9, -v2, v5, v1
++; GFX11-NEXT:    s_delay_alu instid0(VALU_DEP_2) | instskip(NEXT) | instid1(VALU_DEP_2)
++; GFX11-NEXT:    v_fmac_f32_e32 v4, v7, v3
++; GFX11-NEXT:    v_fmac_f32_e32 v5, v9, v3
++; GFX11-NEXT:    s_delay_alu instid0(VALU_DEP_2) | instskip(NEXT) | instid1(VALU_DEP_2)
++; GFX11-NEXT:    v_cndmask_b32_e32 v3, v4, v8, vcc_lo
++; GFX11-NEXT:    v_cndmask_b32_e64 v4, v5, v6, s0
++; GFX11-NEXT:    s_or_b32 s0, s0, s3
++; GFX11-NEXT:    s_delay_alu instid0(SALU_CYCLE_1) | instskip(NEXT) | instid1(SALU_CYCLE_1)
++; GFX11-NEXT:    s_nand_b32 s0, s1, s0
++; GFX11-NEXT:    s_and_saveexec_b32 s1, s0
++; GFX11-NEXT:    s_cbranch_execz .LBB0_2
++; GFX11-NEXT:  ; %bb.1: ; %fdiv.shared.slow
+ ; GFX11-NEXT:    v_div_scale_f32 v3, null, v2, v2, v0
+ ; GFX11-NEXT:    v_div_scale_f32 v4, null, v2, v2, v1
+ ; GFX11-NEXT:    v_div_scale_f32 v9, vcc_lo, v0, v2, v0
+@@ -91,9 +214,13 @@ define <2 x float> @v_repeat_divisor_f32_x2(float %x, float %y, float %D) #0 {
+ ; GFX11-NEXT:    s_mov_b32 vcc_lo, s0
+ ; GFX11-NEXT:    s_delay_alu instid0(VALU_DEP_2) | instskip(NEXT) | instid1(VALU_DEP_2)
+ ; GFX11-NEXT:    v_div_fmas_f32 v4, v4, v6, v10
+-; GFX11-NEXT:    v_div_fixup_f32 v0, v3, v2, v0
++; GFX11-NEXT:    v_div_fixup_f32 v3, v3, v2, v0
+ ; GFX11-NEXT:    s_delay_alu instid0(VALU_DEP_2)
+-; GFX11-NEXT:    v_div_fixup_f32 v1, v4, v2, v1
++; GFX11-NEXT:    v_div_fixup_f32 v4, v4, v2, v1
++; GFX11-NEXT:  .LBB0_2: ; %fdiv.shared.join
++; GFX11-NEXT:    s_or_b32 exec_lo, exec_lo, s1
++; GFX11-NEXT:    s_delay_alu instid0(VALU_DEP_1)
++; GFX11-NEXT:    v_dual_mov_b32 v0, v3 :: v_dual_mov_b32 v1, v4
+ ; GFX11-NEXT:    s_setpc_b64 s[30:31]
+   %div0 = fdiv float %x, %D
+   %div1 = fdiv float %y, %D
+-- 
+2.53.1-Meta
+

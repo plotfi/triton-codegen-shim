@@ -1,0 +1,700 @@
+tutorial,table,x,column,ref,cand,cand_over_ref
+01-vector-add,vector-add-performance,4096,Triton (GB/s),7.313197,7.228235,0.9883823723058466
+01-vector-add,vector-add-performance,8192,Triton (GB/s),14.288373,14.45647,1.0117646004902028
+01-vector-add,vector-add-performance,16384,Triton (GB/s),28.576745,28.74386,1.0058479368451516
+01-vector-add,vector-add-performance,32768,Triton (GB/s),57.15349,57.825882,1.0117646708888643
+01-vector-add,vector-add-performance,65536,Triton (GB/s),113.646242,113.646242,1.0
+01-vector-add,vector-add-performance,131072,Triton (GB/s),224.694865,225.98621,1.0057471050795932
+01-vector-add,vector-add-performance,262144,Triton (GB/s),468.114289,457.227922,0.9767442112838388
+01-vector-add,vector-add-performance,524288,Triton (GB/s),883.631436,898.779461,1.017142922244337
+01-vector-add,vector-add-performance,1.04858e+06,Triton (GB/s),1700.163813,1700.163813,1.0
+01-vector-add,vector-add-performance,2.09715e+06,Triton (GB/s),2486.741561,2547.019302,1.0242396483596634
+01-vector-add,vector-add-performance,4.1943e+06,Triton (GB/s),3574.690881,3554.243902,0.9942800707304011
+01-vector-add,vector-add-performance,8.38861e+06,Triton (GB/s),3355.443275,3400.672111,1.0134792432156374
+01-vector-add,vector-add-performance,1.67772e+07,Triton (GB/s),3433.205207,3449.73603,1.004814982502734
+01-vector-add,vector-add-performance,3.35544e+07,Triton (GB/s),4031.329089,4112.020796,1.020016154776393
+01-vector-add,vector-add-performance,6.71089e+07,Triton (GB/s),4769.613703,4973.437124,1.0427337377179622
+01-vector-add,vector-add-performance,1.34218e+08,Triton (GB/s),5202.195529,5202.876155,1.0001308343748723
+01-vector-add,vector-add-performance,4096,Torch (GB/s),7.227173,7.228235,1.0001469454238885
+01-vector-add,vector-add-performance,8192,Torch (GB/s),14.288373,14.45647,1.0117646004902028
+01-vector-add,vector-add-performance,16384,Torch (GB/s),28.576745,28.74386,1.0058479368451516
+01-vector-add,vector-add-performance,32768,Torch (GB/s),56.823121,57.825882,1.0176470595481724
+01-vector-add,vector-add-performance,65536,Torch (GB/s),113.646242,113.646242,1.0
+01-vector-add,vector-add-performance,131072,Torch (GB/s),231.303526,225.98621,0.9770115220811636
+01-vector-add,vector-add-performance,262144,Torch (GB/s),459.901759,457.227922,0.9941860692035317
+01-vector-add,vector-add-performance,524288,Torch (GB/s),878.694967,893.67272,1.0170454521335617
+01-vector-add,vector-add-performance,1.04858e+06,Torch (GB/s),1700.393513,1700.393513,1.0
+01-vector-add,vector-add-performance,2.09715e+06,Torch (GB/s),2981.7327,2967.667816,0.9952829829447825
+01-vector-add,vector-add-performance,4.1943e+06,Torch (GB/s),3824.593422,3790.033847,0.9909638564974764
+01-vector-add,vector-add-performance,8.38861e+06,Torch (GB/s),3447.373069,3485.571177,1.011080352266916
+01-vector-add,vector-add-performance,1.67772e+07,Torch (GB/s),3478.344756,3475.942455,0.9993093551190243
+01-vector-add,vector-add-performance,3.35544e+07,Torch (GB/s),4096.125122,4231.283727,1.032996698336697
+01-vector-add,vector-add-performance,6.71089e+07,Torch (GB/s),4782.061669,4972.193203,1.0397593228946709
+01-vector-add,vector-add-performance,1.34218e+08,Torch (GB/s),5217.691595,5212.963144,0.9990937657172894
+02-fused-softmax,softmax-performance,256,Triton (GB/s),744.196307,852.648037,1.1457300029305306
+02-fused-softmax,softmax-performance,384,Triton (GB/s),1115.00393,1202.980118,1.0789021326588506
+02-fused-softmax,softmax-performance,512,Triton (GB/s),1445.486762,1569.689188,1.0859242915709248
+02-fused-softmax,softmax-performance,640,Triton (GB/s),1548.945263,1598.727276,1.0321392977461206
+02-fused-softmax,softmax-performance,768,Triton (GB/s),1847.012899,1918.686524,1.038805156714826
+02-fused-softmax,softmax-performance,896,Triton (GB/s),2031.309288,2133.92498,1.0505170200354048
+02-fused-softmax,softmax-performance,1024,Triton (GB/s),2308.110849,2381.352488,1.0317322883481668
+02-fused-softmax,softmax-performance,1152,Triton (GB/s),2333.99214,2452.566719,1.0508033326110515
+02-fused-softmax,softmax-performance,1280,Triton (GB/s),2573.82665,2680.492709,1.0414425963768772
+02-fused-softmax,softmax-performance,1408,Triton (GB/s),2750.21697,2842.519034,1.0335617389489091
+02-fused-softmax,softmax-performance,1536,Triton (GB/s),3030.815616,3131.755273,1.0333044532524938
+02-fused-softmax,softmax-performance,1664,Triton (GB/s),3193.489639,3315.824396,1.0383075478016293
+02-fused-softmax,softmax-performance,1792,Triton (GB/s),3403.405742,3507.389293,1.030552792961704
+02-fused-softmax,softmax-performance,1920,Triton (GB/s),3535.357894,3685.838451,1.042564447931958
+02-fused-softmax,softmax-performance,2048,Triton (GB/s),3586.659457,3823.719605,1.0660949696624626
+02-fused-softmax,softmax-performance,2176,Triton (GB/s),2789.768914,3232.061188,1.1585408281597906
+02-fused-softmax,softmax-performance,2304,Triton (GB/s),2806.722195,3274.956302,1.1668259537171617
+02-fused-softmax,softmax-performance,2432,Triton (GB/s),2869.893208,3368.223029,1.1736405450944571
+02-fused-softmax,softmax-performance,2560,Triton (GB/s),2955.448927,3593.313765,1.215826716602232
+02-fused-softmax,softmax-performance,2688,Triton (GB/s),3234.351943,3741.796562,1.1568922083752342
+02-fused-softmax,softmax-performance,2816,Triton (GB/s),3168.249476,3628.009101,1.1451147166543396
+02-fused-softmax,softmax-performance,2944,Triton (GB/s),3172.918764,3566.656698,1.124093291787788
+02-fused-softmax,softmax-performance,3072,Triton (GB/s),3294.114785,3353.788576,1.0181152737214043
+02-fused-softmax,softmax-performance,3200,Triton (GB/s),3380.168106,3413.06133,1.0097312390888527
+02-fused-softmax,softmax-performance,3328,Triton (GB/s),3384.853199,3466.130972,1.024012200299857
+02-fused-softmax,softmax-performance,3456,Triton (GB/s),3431.211102,3517.832812,1.0252452289949485
+02-fused-softmax,softmax-performance,3584,Triton (GB/s),3518.945824,3413.065001,0.9699112096930084
+02-fused-softmax,softmax-performance,3712,Triton (GB/s),3469.754616,3373.569275,0.9722789212365442
+02-fused-softmax,softmax-performance,3840,Triton (GB/s),3422.416689,3501.47669,1.0231006356572847
+02-fused-softmax,softmax-performance,3968,Triton (GB/s),3438.448623,3354.297166,0.9755263299741906
+02-fused-softmax,softmax-performance,4096,Triton (GB/s),3471.810829,3484.857009,1.0037577450623245
+02-fused-softmax,softmax-performance,4224,Triton (GB/s),2792.248706,3091.823826,1.1072881220631499
+02-fused-softmax,softmax-performance,4352,Triton (GB/s),2842.910016,3116.927316,1.0963862023271298
+02-fused-softmax,softmax-performance,4480,Triton (GB/s),2890.559508,3173.670462,1.097943305860493
+02-fused-softmax,softmax-performance,4608,Triton (GB/s),2930.399,3114.238013,1.0627351473297664
+02-fused-softmax,softmax-performance,4736,Triton (GB/s),2995.426963,1732.010573,0.5782182621689915
+02-fused-softmax,softmax-performance,4864,Triton (GB/s),3036.447861,3218.924687,1.0600954912955116
+02-fused-softmax,softmax-performance,4992,Triton (GB/s),3087.294456,3311.106821,1.0724946610016521
+02-fused-softmax,softmax-performance,5120,Triton (GB/s),3131.968673,3333.978559,1.0644993315997962
+02-fused-softmax,softmax-performance,5248,Triton (GB/s),3176.006476,3397.076275,1.0696062179565908
+02-fused-softmax,softmax-performance,5376,Triton (GB/s),3208.901145,3411.200884,1.0630433066831044
+02-fused-softmax,softmax-performance,5504,Triton (GB/s),3249.167568,3422.581233,1.0533717210241464
+02-fused-softmax,softmax-performance,5632,Triton (GB/s),3341.422327,3496.544709,1.046424057428045
+02-fused-softmax,softmax-performance,5760,Triton (GB/s),3359.710704,3528.326683,1.0501876482398467
+02-fused-softmax,softmax-performance,5888,Triton (GB/s),3408.047723,3526.754374,1.0348312760407903
+02-fused-softmax,softmax-performance,6016,Triton (GB/s),3451.771138,3525.561801,1.021377623269298
+02-fused-softmax,softmax-performance,6144,Triton (GB/s),3528.040647,3568.415249,1.0114439163376228
+02-fused-softmax,softmax-performance,6272,Triton (GB/s),3504.598741,3478.056162,0.9924263572061816
+02-fused-softmax,softmax-performance,6400,Triton (GB/s),3502.409339,3442.957464,0.9830254349947073
+02-fused-softmax,softmax-performance,6528,Triton (GB/s),3509.148723,3459.59204,0.9858778618657025
+02-fused-softmax,softmax-performance,6656,Triton (GB/s),3566.562168,3463.969104,0.9712347467484268
+02-fused-softmax,softmax-performance,6784,Triton (GB/s),3582.326249,3494.309719,0.9754303422183923
+02-fused-softmax,softmax-performance,6912,Triton (GB/s),3558.647748,3491.01028,0.9809934916885177
+02-fused-softmax,softmax-performance,7040,Triton (GB/s),3575.395277,3432.954146,0.9601607319010843
+02-fused-softmax,softmax-performance,7168,Triton (GB/s),3659.929968,3522.731048,0.96251323899649
+02-fused-softmax,softmax-performance,7296,Triton (GB/s),3626.177621,3520.768328,0.9709310177224769
+02-fused-softmax,softmax-performance,7424,Triton (GB/s),3610.24439,3538.200297,0.9800445384806761
+02-fused-softmax,softmax-performance,7552,Triton (GB/s),3560.959611,3537.373728,0.9933765373448376
+02-fused-softmax,softmax-performance,7680,Triton (GB/s),3581.883229,3541.896626,0.988836430323508
+02-fused-softmax,softmax-performance,7808,Triton (GB/s),3650.306578,3560.212875,0.9753188667650589
+02-fused-softmax,softmax-performance,7936,Triton (GB/s),3630.489694,3570.61697,0.9835083613929686
+02-fused-softmax,softmax-performance,8064,Triton (GB/s),3489.322769,3521.081586,1.009101713742894
+02-fused-softmax,softmax-performance,8192,Triton (GB/s),3639.732543,3613.341657,0.9927492238266914
+02-fused-softmax,softmax-performance,8320,Triton (GB/s),3522.063397,3541.31231,1.0054652375128725
+02-fused-softmax,softmax-performance,8448,Triton (GB/s),3496.09745,3423.459211,0.9792230508334371
+02-fused-softmax,softmax-performance,8576,Triton (GB/s),3506.860491,3415.210672,0.9738655645882665
+02-fused-softmax,softmax-performance,8704,Triton (GB/s),3480.230636,3460.735783,0.9943984019914249
+02-fused-softmax,softmax-performance,8832,Triton (GB/s),3490.170766,3444.088072,0.9867964357363481
+02-fused-softmax,softmax-performance,8960,Triton (GB/s),3495.48024,3474.826727,0.9940913661122571
+02-fused-softmax,softmax-performance,9088,Triton (GB/s),3517.004347,3496.589017,0.9941952502795698
+02-fused-softmax,softmax-performance,9216,Triton (GB/s),3534.536843,3516.304052,0.9948415331881151
+02-fused-softmax,softmax-performance,9344,Triton (GB/s),3545.039798,3487.97157,0.983901949977488
+02-fused-softmax,softmax-performance,9472,Triton (GB/s),3552.0962,3552.799405,1.0001979690189697
+02-fused-softmax,softmax-performance,9600,Triton (GB/s),3595.423789,3549.396792,0.9871984501129416
+02-fused-softmax,softmax-performance,9728,Triton (GB/s),3596.760212,3590.992963,0.9983965433723497
+02-fused-softmax,softmax-performance,9856,Triton (GB/s),3624.102855,3568.100705,0.984547306674054
+02-fused-softmax,softmax-performance,9984,Triton (GB/s),3631.669656,3576.946451,0.9849316677496837
+02-fused-softmax,softmax-performance,10112,Triton (GB/s),3604.448673,3570.24873,0.9905117408783809
+02-fused-softmax,softmax-performance,10240,Triton (GB/s),3659.682417,3600.278301,0.9837679587376065
+02-fused-softmax,softmax-performance,10368,Triton (GB/s),3607.341381,3617.305104,1.0027620682235618
+02-fused-softmax,softmax-performance,10496,Triton (GB/s),3675.848329,3624.972261,0.9861593669144013
+02-fused-softmax,softmax-performance,10624,Triton (GB/s),3655.511922,3666.133438,1.002905616566609
+02-fused-softmax,softmax-performance,10752,Triton (GB/s),3664.841586,3640.390797,0.993328282157296
+02-fused-softmax,softmax-performance,10880,Triton (GB/s),3705.294686,3722.684128,1.0046931333331472
+02-fused-softmax,softmax-performance,11008,Triton (GB/s),3687.041334,3705.26772,1.0049433636211034
+02-fused-softmax,softmax-performance,11136,Triton (GB/s),3658.449985,3667.742652,1.002540055771734
+02-fused-softmax,softmax-performance,11264,Triton (GB/s),3703.980564,3708.841121,1.0013122522961488
+02-fused-softmax,softmax-performance,11392,Triton (GB/s),3715.973363,3678.741236,0.9899805183291353
+02-fused-softmax,softmax-performance,11520,Triton (GB/s),3829.13086,3722.922833,0.9722631503379855
+02-fused-softmax,softmax-performance,11648,Triton (GB/s),3723.482486,3722.922222,0.9998495322585493
+02-fused-softmax,softmax-performance,11776,Triton (GB/s),3712.696586,3732.812319,1.0054180923579517
+02-fused-softmax,softmax-performance,11904,Triton (GB/s),3736.916855,3748.890342,1.0032041084842387
+02-fused-softmax,softmax-performance,12032,Triton (GB/s),3745.994159,3748.392191,1.000640159033414
+02-fused-softmax,softmax-performance,12160,Triton (GB/s),3774.069552,3757.583279,0.9956316986815298
+02-fused-softmax,softmax-performance,12288,Triton (GB/s),3786.467269,3829.271112,1.0113044270448175
+02-fused-softmax,softmax-performance,12416,Triton (GB/s),3780.990338,3795.507727,1.0038395731547094
+02-fused-softmax,softmax-performance,12544,Triton (GB/s),3776.79089,3807.528554,1.0081385665490206
+02-fused-softmax,softmax-performance,12672,Triton (GB/s),3870.284106,3839.790442,0.9921210786689467
+02-fused-softmax,softmax-performance,256,Torch (GB/s),1123.79775,1120.487241,0.997054177230734
+02-fused-softmax,softmax-performance,384,Torch (GB/s),1500.469052,1514.824711,1.0095674475797185
+02-fused-softmax,softmax-performance,512,Torch (GB/s),1860.450604,1872.26192,1.0063486318715504
+02-fused-softmax,softmax-performance,640,Torch (GB/s),1953.473909,1959.874764,1.0032766524141992
+02-fused-softmax,softmax-performance,768,Torch (GB/s),2197.986812,2214.981415,1.0077318948900045
+02-fused-softmax,softmax-performance,896,Torch (GB/s),2399.309316,2407.832926,1.0035525265305143
+02-fused-softmax,softmax-performance,1024,Torch (GB/s),2589.455402,2614.361685,1.0096183479278165
+02-fused-softmax,softmax-performance,1152,Torch (GB/s),2507.806949,2521.018455,1.0052681511251367
+02-fused-softmax,softmax-performance,1280,Torch (GB/s),2703.364599,2722.979197,1.007255624345771
+02-fused-softmax,softmax-performance,1408,Torch (GB/s),2825.298273,2833.868994,1.0030335632460141
+02-fused-softmax,softmax-performance,1536,Torch (GB/s),3014.174674,3013.087528,0.9996393221635834
+02-fused-softmax,softmax-performance,1664,Torch (GB/s),3156.693631,3154.871485,0.9994227675495316
+02-fused-softmax,softmax-performance,1792,Torch (GB/s),3286.247906,3281.374379,0.9985169935015852
+02-fused-softmax,softmax-performance,1920,Torch (GB/s),3258.864308,3337.663983,1.0241801031133941
+02-fused-softmax,softmax-performance,2048,Torch (GB/s),3200.186359,3305.613039,1.0329439189388159
+02-fused-softmax,softmax-performance,2176,Torch (GB/s),2502.822655,2509.660599,1.0027320928977286
+02-fused-softmax,softmax-performance,2304,Torch (GB/s),2537.969674,2569.985615,1.01261478469502
+02-fused-softmax,softmax-performance,2432,Torch (GB/s),2607.886733,2608.069305,1.0000700076417008
+02-fused-softmax,softmax-performance,2560,Torch (GB/s),2712.919949,2777.77373,1.0239055269669513
+02-fused-softmax,softmax-performance,2688,Torch (GB/s),2801.079998,2811.018915,1.0035482446081856
+02-fused-softmax,softmax-performance,2816,Torch (GB/s),2892.793273,2934.029226,1.0142547182285293
+02-fused-softmax,softmax-performance,2944,Torch (GB/s),2977.46044,2912.637432,0.9782287592711056
+02-fused-softmax,softmax-performance,3072,Torch (GB/s),3052.300408,3081.372441,1.009524630316139
+02-fused-softmax,softmax-performance,3200,Torch (GB/s),3022.142347,3155.826494,1.0442348942076487
+02-fused-softmax,softmax-performance,3328,Torch (GB/s),3125.768389,3092.012897,0.9892008978916065
+02-fused-softmax,softmax-performance,3456,Torch (GB/s),3113.580428,3135.143821,1.006925593701092
+02-fused-softmax,softmax-performance,3584,Torch (GB/s),3136.99467,3141.174851,1.001332543226795
+02-fused-softmax,softmax-performance,3712,Torch (GB/s),3167.87268,3171.939481,1.001283764030567
+02-fused-softmax,softmax-performance,3840,Torch (GB/s),3161.890682,3234.080384,1.0228311821186484
+02-fused-softmax,softmax-performance,3968,Torch (GB/s),3194.921099,3205.935501,1.0034474723032902
+02-fused-softmax,softmax-performance,4096,Torch (GB/s),3208.135737,3210.11497,1.0006169417887072
+02-fused-softmax,softmax-performance,4224,Torch (GB/s),2968.809393,2974.09914,1.001781773869509
+02-fused-softmax,softmax-performance,4352,Torch (GB/s),3026.373875,3030.87099,1.0014859746963682
+02-fused-softmax,softmax-performance,4480,Torch (GB/s),3090.082813,3089.69738,0.9998752677441594
+02-fused-softmax,softmax-performance,4608,Torch (GB/s),3128.432143,2536.008023,0.8106322614906082
+02-fused-softmax,softmax-performance,4736,Torch (GB/s),3164.639445,2954.128089,0.9334801453187347
+02-fused-softmax,softmax-performance,4864,Torch (GB/s),3208.470969,3195.421775,0.995932893229803
+02-fused-softmax,softmax-performance,4992,Torch (GB/s),3208.869034,3120.554821,0.9724780874307257
+02-fused-softmax,softmax-performance,5120,Torch (GB/s),3293.173395,3293.652052,1.000145348253064
+02-fused-softmax,softmax-performance,5248,Torch (GB/s),3279.729039,3286.166074,1.0019626728072522
+02-fused-softmax,softmax-performance,5376,Torch (GB/s),3311.835194,3318.810147,1.002106068868595
+02-fused-softmax,softmax-performance,5504,Torch (GB/s),3274.332312,3264.519359,0.9970030674760663
+02-fused-softmax,softmax-performance,5632,Torch (GB/s),3366.305982,3367.262371,1.0002841063780636
+02-fused-softmax,softmax-performance,5760,Torch (GB/s),3386.894376,3393.864422,1.0020579460786823
+02-fused-softmax,softmax-performance,5888,Torch (GB/s),3432.473682,3432.313809,0.9999534233865104
+02-fused-softmax,softmax-performance,6016,Torch (GB/s),3421.960509,3426.897563,1.0014427559835992
+02-fused-softmax,softmax-performance,6144,Torch (GB/s),3485.330492,3483.082875,0.999355120840001
+02-fused-softmax,softmax-performance,6272,Torch (GB/s),3238.310186,3233.758534,0.998594436067404
+02-fused-softmax,softmax-performance,6400,Torch (GB/s),3282.304988,3281.753731,0.9998320518653765
+02-fused-softmax,softmax-performance,6528,Torch (GB/s),3286.390748,3286.765599,1.0001140616039734
+02-fused-softmax,softmax-performance,6656,Torch (GB/s),3311.790975,3305.642921,0.9981435863415263
+02-fused-softmax,softmax-performance,6784,Torch (GB/s),3312.311205,3311.175927,0.9996572550313851
+02-fused-softmax,softmax-performance,6912,Torch (GB/s),3365.434897,3344.394319,0.9937480359466303
+02-fused-softmax,softmax-performance,7040,Torch (GB/s),3333.595309,3334.105836,1.0001531460638375
+02-fused-softmax,softmax-performance,7168,Torch (GB/s),3370.374711,3370.420652,1.000013630828599
+02-fused-softmax,softmax-performance,7296,Torch (GB/s),3319.730998,3315.504455,0.998726841722252
+02-fused-softmax,softmax-performance,7424,Torch (GB/s),3315.695829,3318.103631,1.000726183016832
+02-fused-softmax,softmax-performance,7552,Torch (GB/s),3270.861459,3268.501234,0.9992784087526831
+02-fused-softmax,softmax-performance,7680,Torch (GB/s),3296.004118,3296.575348,1.0001733098562833
+02-fused-softmax,softmax-performance,7808,Torch (GB/s),3311.093672,3308.444755,0.9991999872965237
+02-fused-softmax,softmax-performance,7936,Torch (GB/s),3255.86362,3253.136698,0.9991624581621756
+02-fused-softmax,softmax-performance,8064,Torch (GB/s),3266.586857,3265.549205,0.999682343667741
+02-fused-softmax,softmax-performance,8192,Torch (GB/s),3355.825374,3354.795056,0.9996929762770188
+02-fused-softmax,softmax-performance,8320,Torch (GB/s),3116.040819,3131.483525,1.004955874103394
+02-fused-softmax,softmax-performance,8448,Torch (GB/s),3134.407596,3134.093958,0.9998999370725108
+02-fused-softmax,softmax-performance,8576,Torch (GB/s),3112.77206,3089.346403,0.9924743423069662
+02-fused-softmax,softmax-performance,8704,Torch (GB/s),3122.601708,3131.12161,1.0027284626080144
+02-fused-softmax,softmax-performance,8832,Torch (GB/s),3102.919211,3100.480767,0.9992141451858123
+02-fused-softmax,softmax-performance,8960,Torch (GB/s),3106.8538,3112.356736,1.0017712246388937
+02-fused-softmax,softmax-performance,9088,Torch (GB/s),3105.062824,3127.728775,1.0072996754928139
+02-fused-softmax,softmax-performance,9216,Torch (GB/s),3138.879284,3145.368687,1.0020674267510314
+02-fused-softmax,softmax-performance,9344,Torch (GB/s),3085.261226,3085.030795,0.9999253123210256
+02-fused-softmax,softmax-performance,9472,Torch (GB/s),3093.973951,3096.399605,1.0007839930259324
+02-fused-softmax,softmax-performance,9600,Torch (GB/s),3064.435191,3044.24969,0.9934129783330765
+02-fused-softmax,softmax-performance,9728,Torch (GB/s),3110.795852,3081.86422,0.9906996044174999
+02-fused-softmax,softmax-performance,9856,Torch (GB/s),3092.275331,3078.957336,0.9956931406248055
+02-fused-softmax,softmax-performance,9984,Torch (GB/s),3093.827899,3085.210584,0.9972146753855361
+02-fused-softmax,softmax-performance,10112,Torch (GB/s),3073.303545,3065.021286,0.9973050956800299
+02-fused-softmax,softmax-performance,10240,Torch (GB/s),3119.427454,3127.094557,1.002457855844722
+02-fused-softmax,softmax-performance,10368,Torch (GB/s),3007.846147,3014.051149,1.0020629386267608
+02-fused-softmax,softmax-performance,10496,Torch (GB/s),2998.94025,3006.465358,1.0025092557279192
+02-fused-softmax,softmax-performance,10624,Torch (GB/s),3046.056837,3042.499503,0.9988321511415054
+02-fused-softmax,softmax-performance,10752,Torch (GB/s),3080.473584,3061.055636,0.9936964406704032
+02-fused-softmax,softmax-performance,10880,Torch (GB/s),3071.633651,3068.044476,0.9988315094155739
+02-fused-softmax,softmax-performance,11008,Torch (GB/s),3096.799916,3087.727189,0.9970702895743686
+02-fused-softmax,softmax-performance,11136,Torch (GB/s),3055.188267,3052.647642,0.9991684227687563
+02-fused-softmax,softmax-performance,11264,Torch (GB/s),3079.431466,3087.274007,1.002546749647326
+02-fused-softmax,softmax-performance,11392,Torch (GB/s),3044.776445,3051.797063,1.0023057909593096
+02-fused-softmax,softmax-performance,11520,Torch (GB/s),3056.861402,3038.012226,0.993833813993769
+02-fused-softmax,softmax-performance,11648,Torch (GB/s),3054.795927,3051.269739,0.9988456878677774
+02-fused-softmax,softmax-performance,11776,Torch (GB/s),3077.673514,3042.903981,0.9887026571071177
+02-fused-softmax,softmax-performance,11904,Torch (GB/s),3061.946366,3078.930605,1.005546876714953
+02-fused-softmax,softmax-performance,12032,Torch (GB/s),3104.116341,3104.416624,1.0000967370314167
+02-fused-softmax,softmax-performance,12160,Torch (GB/s),3060.072122,3085.945124,1.0084550301327833
+02-fused-softmax,softmax-performance,12288,Torch (GB/s),3151.794264,3165.225154,1.004261347307281
+02-fused-softmax,softmax-performance,12416,Torch (GB/s),3064.525168,3063.001399,0.9995027715823935
+02-fused-softmax,softmax-performance,12544,Torch (GB/s),3070.939541,3077.094813,1.0020043611793137
+02-fused-softmax,softmax-performance,12672,Torch (GB/s),3113.782875,3064.873922,0.9842927541953291
+02-fused-softmax,softmax-performance,256,Naive Softmax (GB/s),300.431605,299.617964,0.997291759633611
+02-fused-softmax,softmax-performance,384,Naive Softmax (GB/s),402.511824,392.261948,0.974535217628787
+02-fused-softmax,softmax-performance,512,Naive Softmax (GB/s),497.635431,488.013341,0.9806643791808306
+02-fused-softmax,softmax-performance,640,Naive Softmax (GB/s),577.370325,582.67102,1.0091807541373035
+02-fused-softmax,softmax-performance,768,Naive Softmax (GB/s),675.946309,672.759324,0.9952851506731135
+02-fused-softmax,softmax-performance,896,Naive Softmax (GB/s),754.302433,741.793557,0.9834166304485459
+02-fused-softmax,softmax-performance,1024,Naive Softmax (GB/s),824.763987,811.836184,0.9843254516397791
+02-fused-softmax,softmax-performance,1152,Naive Softmax (GB/s),843.970199,845.306213,1.0015830108712167
+02-fused-softmax,softmax-performance,1280,Naive Softmax (GB/s),892.712295,892.744631,1.0000362221963124
+02-fused-softmax,softmax-performance,1408,Naive Softmax (GB/s),928.368777,929.249532,1.0009487124317624
+02-fused-softmax,softmax-performance,1536,Naive Softmax (GB/s),982.980791,982.543671,0.9995553117578674
+02-fused-softmax,softmax-performance,1664,Naive Softmax (GB/s),976.871334,980.203235,1.0034107879758911
+02-fused-softmax,softmax-performance,1792,Naive Softmax (GB/s),1011.28224,1011.195077,0.999913809422778
+02-fused-softmax,softmax-performance,1920,Naive Softmax (GB/s),1014.836758,1012.447393,0.9976455671504165
+02-fused-softmax,softmax-performance,2048,Naive Softmax (GB/s),1023.164652,1022.946368,0.9997866579933412
+02-fused-softmax,softmax-performance,2176,Naive Softmax (GB/s),1053.724924,1052.429999,0.9987710976835543
+02-fused-softmax,softmax-performance,2304,Naive Softmax (GB/s),1072.869604,1071.183247,0.9984281808397658
+02-fused-softmax,softmax-performance,2432,Naive Softmax (GB/s),1077.569509,1077.168351,0.9996277196072741
+02-fused-softmax,softmax-performance,2560,Naive Softmax (GB/s),1156.455978,1156.729509,1.000236525216008
+02-fused-softmax,softmax-performance,2688,Naive Softmax (GB/s),1143.562265,1140.32201,0.9971665250776705
+02-fused-softmax,softmax-performance,2816,Naive Softmax (GB/s),1174.275915,1176.598034,1.0019774901029117
+02-fused-softmax,softmax-performance,2944,Naive Softmax (GB/s),1161.507838,1162.493487,1.0008485943596361
+02-fused-softmax,softmax-performance,3072,Naive Softmax (GB/s),1174.313668,1173.557099,0.9993557351663219
+02-fused-softmax,softmax-performance,3200,Naive Softmax (GB/s),1190.277933,1189.535602,0.9993763380976667
+02-fused-softmax,softmax-performance,3328,Naive Softmax (GB/s),1223.20418,1221.587808,0.9986785754770721
+02-fused-softmax,softmax-performance,3456,Naive Softmax (GB/s),1233.839371,1232.868693,0.9992132865729406
+02-fused-softmax,softmax-performance,3584,Naive Softmax (GB/s),1227.556428,1226.902381,0.9994671959796866
+02-fused-softmax,softmax-performance,3712,Naive Softmax (GB/s),1223.733712,1223.471967,0.9997861095126879
+02-fused-softmax,softmax-performance,3840,Naive Softmax (GB/s),1215.805264,1214.695869,0.9990875224570501
+02-fused-softmax,softmax-performance,3968,Naive Softmax (GB/s),1212.166176,1213.837608,1.0013788802501615
+02-fused-softmax,softmax-performance,4096,Naive Softmax (GB/s),1230.422034,1231.837662,1.0011505223093233
+02-fused-softmax,softmax-performance,4224,Naive Softmax (GB/s),1227.159844,1224.796695,0.9980742940607499
+02-fused-softmax,softmax-performance,4352,Naive Softmax (GB/s),1239.599073,1238.447861,0.9990713029518375
+02-fused-softmax,softmax-performance,4480,Naive Softmax (GB/s),1237.640181,1233.49952,0.9966543902956881
+02-fused-softmax,softmax-performance,4608,Naive Softmax (GB/s),1251.596648,942.46566,0.7530106935856863
+02-fused-softmax,softmax-performance,4736,Naive Softmax (GB/s),1252.729619,815.455344,0.6509428145005007
+02-fused-softmax,softmax-performance,4864,Naive Softmax (GB/s),1270.856031,1250.924781,0.9843166735540321
+02-fused-softmax,softmax-performance,4992,Naive Softmax (GB/s),1259.757477,1246.966266,0.9898462908666664
+02-fused-softmax,softmax-performance,5120,Naive Softmax (GB/s),1261.77132,1263.531535,1.001395034878428
+02-fused-softmax,softmax-performance,5248,Naive Softmax (GB/s),1194.953543,1228.636007,1.02818725815519
+02-fused-softmax,softmax-performance,5376,Naive Softmax (GB/s),1218.819609,1240.436565,1.0177359765467968
+02-fused-softmax,softmax-performance,5504,Naive Softmax (GB/s),1164.655862,1154.86406,0.9915925361993327
+02-fused-softmax,softmax-performance,5632,Naive Softmax (GB/s),1237.309516,1249.697709,1.0100122021529818
+02-fused-softmax,softmax-performance,5760,Naive Softmax (GB/s),1225.558293,1215.694688,0.991951745538064
+02-fused-softmax,softmax-performance,5888,Naive Softmax (GB/s),1236.224394,1251.778171,1.0125816777888301
+02-fused-softmax,softmax-performance,6016,Naive Softmax (GB/s),1239.69876,1256.653896,1.0136768193589223
+02-fused-softmax,softmax-performance,6144,Naive Softmax (GB/s),1260.636191,1264.72856,1.0032462728178173
+02-fused-softmax,softmax-performance,6272,Naive Softmax (GB/s),1233.877966,1239.058085,1.004198242567531
+02-fused-softmax,softmax-performance,6400,Naive Softmax (GB/s),1242.111737,1233.44714,0.9930243014844002
+02-fused-softmax,softmax-performance,6528,Naive Softmax (GB/s),1222.72447,1236.33823,1.0111339556327028
+02-fused-softmax,softmax-performance,6656,Naive Softmax (GB/s),1236.110344,1252.436935,1.0132080368708571
+02-fused-softmax,softmax-performance,6784,Naive Softmax (GB/s),1224.695137,1220.834417,0.9968476073078423
+02-fused-softmax,softmax-performance,6912,Naive Softmax (GB/s),1229.990754,1239.906237,1.0080614288910337
+02-fused-softmax,softmax-performance,7040,Naive Softmax (GB/s),1214.527459,1210.469514,0.996658828114647
+02-fused-softmax,softmax-performance,7168,Naive Softmax (GB/s),1194.113818,1200.827554,1.0056223585212711
+02-fused-softmax,softmax-performance,7296,Naive Softmax (GB/s),1214.580939,1202.631297,0.9901615103478912
+02-fused-softmax,softmax-performance,7424,Naive Softmax (GB/s),1208.520313,1206.07723,0.9979784510250099
+02-fused-softmax,softmax-performance,7552,Naive Softmax (GB/s),1199.695969,1204.16131,1.003722060518151
+02-fused-softmax,softmax-performance,7680,Naive Softmax (GB/s),1224.113959,1209.458472,0.9880276775767084
+02-fused-softmax,softmax-performance,7808,Naive Softmax (GB/s),1172.268937,1177.908757,1.0048110291265013
+02-fused-softmax,softmax-performance,7936,Naive Softmax (GB/s),1233.995638,1243.356137,1.007585520330664
+02-fused-softmax,softmax-performance,8064,Naive Softmax (GB/s),1216.845394,1224.544815,1.0063273617486364
+02-fused-softmax,softmax-performance,8192,Naive Softmax (GB/s),1197.709809,1188.750205,0.9925193866388382
+02-fused-softmax,softmax-performance,8320,Naive Softmax (GB/s),1175.403777,1175.973546,1.0004847432100772
+02-fused-softmax,softmax-performance,8448,Naive Softmax (GB/s),1173.655566,1171.917219,0.9985188610267282
+02-fused-softmax,softmax-performance,8576,Naive Softmax (GB/s),1169.379541,1183.27356,1.0118815307715394
+02-fused-softmax,softmax-performance,8704,Naive Softmax (GB/s),1180.166612,1159.189326,0.9822251487317961
+02-fused-softmax,softmax-performance,8832,Naive Softmax (GB/s),1180.944326,1173.373388,0.9935890813535269
+02-fused-softmax,softmax-performance,8960,Naive Softmax (GB/s),1187.526963,1177.458634,0.9915215996657754
+02-fused-softmax,softmax-performance,9088,Naive Softmax (GB/s),1187.136955,1178.183103,0.9924576082293725
+02-fused-softmax,softmax-performance,9216,Naive Softmax (GB/s),1184.29445,1188.896477,1.0038858807452824
+02-fused-softmax,softmax-performance,9344,Naive Softmax (GB/s),1181.925846,1181.941226,1.0000130126606943
+02-fused-softmax,softmax-performance,9472,Naive Softmax (GB/s),1185.579686,1175.947496,0.9918755439944338
+02-fused-softmax,softmax-performance,9600,Naive Softmax (GB/s),1188.20725,1185.517668,0.9977364369725904
+02-fused-softmax,softmax-performance,9728,Naive Softmax (GB/s),1194.367991,1189.561099,0.9959753676955329
+02-fused-softmax,softmax-performance,9856,Naive Softmax (GB/s),1197.608667,1186.549451,0.990765584531295
+02-fused-softmax,softmax-performance,9984,Naive Softmax (GB/s),1195.755376,1192.376194,0.9971740189776073
+02-fused-softmax,softmax-performance,10112,Naive Softmax (GB/s),1202.583789,1183.488182,0.9841211837589472
+02-fused-softmax,softmax-performance,10240,Naive Softmax (GB/s),1202.331614,1190.640866,0.9902766026744432
+02-fused-softmax,softmax-performance,10368,Naive Softmax (GB/s),1194.81112,1174.806005,0.9832566715649582
+02-fused-softmax,softmax-performance,10496,Naive Softmax (GB/s),1188.973616,1175.569578,0.9887263789375794
+02-fused-softmax,softmax-performance,10624,Naive Softmax (GB/s),1182.80895,1193.03598,1.008646392132897
+02-fused-softmax,softmax-performance,10752,Naive Softmax (GB/s),1188.828195,1190.688143,1.0015645221133067
+02-fused-softmax,softmax-performance,10880,Naive Softmax (GB/s),1197.265183,1192.217194,0.9957837335690736
+02-fused-softmax,softmax-performance,11008,Naive Softmax (GB/s),1192.595279,1179.990479,0.9894307815719604
+02-fused-softmax,softmax-performance,11136,Naive Softmax (GB/s),1191.550542,1184.387074,0.9939881123397618
+02-fused-softmax,softmax-performance,11264,Naive Softmax (GB/s),1193.310313,1191.294975,0.998311136694249
+02-fused-softmax,softmax-performance,11392,Naive Softmax (GB/s),1200.877979,1182.141658,0.9843978144926911
+02-fused-softmax,softmax-performance,11520,Naive Softmax (GB/s),1188.356044,1181.522479,0.9942495643166013
+02-fused-softmax,softmax-performance,11648,Naive Softmax (GB/s),1184.441774,1183.958536,0.9995920120257429
+02-fused-softmax,softmax-performance,11776,Naive Softmax (GB/s),1194.836549,1185.120327,0.9918681580270273
+02-fused-softmax,softmax-performance,11904,Naive Softmax (GB/s),1195.94329,1183.943111,0.9899659297390264
+02-fused-softmax,softmax-performance,12032,Naive Softmax (GB/s),1193.636898,1184.505997,0.9923503529295221
+02-fused-softmax,softmax-performance,12160,Naive Softmax (GB/s),1183.423579,1178.780389,0.9960764766881496
+02-fused-softmax,softmax-performance,12288,Naive Softmax (GB/s),1198.301814,1197.196741,0.9990778007784941
+02-fused-softmax,softmax-performance,12416,Naive Softmax (GB/s),1167.415897,1174.080074,1.0057084857394227
+02-fused-softmax,softmax-performance,12544,Naive Softmax (GB/s),1215.59055,1175.975792,0.9674111007197285
+02-fused-softmax,softmax-performance,12672,Naive Softmax (GB/s),1220.05816,1171.697699,0.9603621674888023
+03-matrix-multiplication,matmul-performance-fp16,256,N,256.0,256.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,384,N,384.0,384.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,512,N,512.0,512.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,640,N,640.0,640.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,768,N,768.0,768.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,896,N,896.0,896.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1024,N,1024.0,1024.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1152,N,1152.0,1152.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1280,N,1280.0,1280.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1408,N,1408.0,1408.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1536,N,1536.0,1536.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1664,N,1664.0,1664.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1792,N,1792.0,1792.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1920,N,1920.0,1920.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2048,N,2048.0,2048.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2176,N,2176.0,2176.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2304,N,2304.0,2304.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2432,N,2432.0,2432.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2560,N,2560.0,2560.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2688,N,2688.0,2688.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2816,N,2816.0,2816.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2944,N,2944.0,2944.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3072,N,3072.0,3072.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3200,N,3200.0,3200.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3328,N,3328.0,3328.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3456,N,3456.0,3456.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3584,N,3584.0,3584.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3712,N,3712.0,3712.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3840,N,3840.0,3840.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3968,N,3968.0,3968.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,4096,N,4096.0,4096.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,256,K,256.0,256.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,384,K,384.0,384.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,512,K,512.0,512.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,640,K,640.0,640.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,768,K,768.0,768.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,896,K,896.0,896.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1024,K,1024.0,1024.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1152,K,1152.0,1152.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1280,K,1280.0,1280.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1408,K,1408.0,1408.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1536,K,1536.0,1536.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1664,K,1664.0,1664.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1792,K,1792.0,1792.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,1920,K,1920.0,1920.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2048,K,2048.0,2048.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2176,K,2176.0,2176.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2304,K,2304.0,2304.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2432,K,2432.0,2432.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2560,K,2560.0,2560.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2688,K,2688.0,2688.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2816,K,2816.0,2816.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,2944,K,2944.0,2944.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3072,K,3072.0,3072.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3200,K,3200.0,3200.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3328,K,3328.0,3328.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3456,K,3456.0,3456.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3584,K,3584.0,3584.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3712,K,3712.0,3712.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3840,K,3840.0,3840.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,3968,K,3968.0,3968.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,4096,K,4096.0,4096.0,1.0
+03-matrix-multiplication,matmul-performance-fp16,256,rocBLAS (TFLOPS),4.462026,4.485887,1.0053475708120034
+03-matrix-multiplication,matmul-performance-fp16,384,rocBLAS (TFLOPS),14.371345,14.371345,1.0
+03-matrix-multiplication,matmul-performance-fp16,512,rocBLAS (TFLOPS),31.805149,32.109503,1.009569331053912
+03-matrix-multiplication,matmul-performance-fp16,640,rocBLAS (TFLOPS),58.514284,56.987825,0.9739130534349527
+03-matrix-multiplication,matmul-performance-fp16,768,rocBLAS (TFLOPS),88.811851,88.820552,1.000097971159277
+03-matrix-multiplication,matmul-performance-fp16,896,rocBLAS (TFLOPS),126.197039,124.439607,0.9860739046341649
+03-matrix-multiplication,matmul-performance-fp16,1024,rocBLAS (TFLOPS),172.627307,170.43521,0.9873015628981573
+03-matrix-multiplication,matmul-performance-fp16,1152,rocBLAS (TFLOPS),221.552612,218.403409,0.9857857554845708
+03-matrix-multiplication,matmul-performance-fp16,1280,rocBLAS (TFLOPS),235.635062,236.69886,1.004514599783966
+03-matrix-multiplication,matmul-performance-fp16,1408,rocBLAS (TFLOPS),358.757072,355.1284,0.9898854342305481
+03-matrix-multiplication,matmul-performance-fp16,1536,rocBLAS (TFLOPS),407.177387,408.09446,1.0022522689846722
+03-matrix-multiplication,matmul-performance-fp16,1664,rocBLAS (TFLOPS),448.194837,445.594114,0.994197338333016
+03-matrix-multiplication,matmul-performance-fp16,1792,rocBLAS (TFLOPS),501.270484,495.231074,0.9879517941056349
+03-matrix-multiplication,matmul-performance-fp16,1920,rocBLAS (TFLOPS),575.438068,575.438068,1.0
+03-matrix-multiplication,matmul-performance-fp16,2048,rocBLAS (TFLOPS),622.459036,617.958686,0.9927700463167507
+03-matrix-multiplication,matmul-performance-fp16,2176,rocBLAS (TFLOPS),631.310771,626.70284,0.9927010100070034
+03-matrix-multiplication,matmul-performance-fp16,2304,rocBLAS (TFLOPS),590.279478,585.75623,0.9923371078131907
+03-matrix-multiplication,matmul-performance-fp16,2432,rocBLAS (TFLOPS),744.532381,748.406112,1.0052029046672182
+03-matrix-multiplication,matmul-performance-fp16,2560,rocBLAS (TFLOPS),709.096184,707.899388,0.9983122233245583
+03-matrix-multiplication,matmul-performance-fp16,2688,rocBLAS (TFLOPS),746.989395,751.600178,1.0061724878972347
+03-matrix-multiplication,matmul-performance-fp16,2816,rocBLAS (TFLOPS),963.330162,951.853102,0.9880860576646203
+03-matrix-multiplication,matmul-performance-fp16,2944,rocBLAS (TFLOPS),620.224784,611.305598,0.9856194298743148
+03-matrix-multiplication,matmul-performance-fp16,3072,rocBLAS (TFLOPS),965.723812,975.472078,1.0100942587092385
+03-matrix-multiplication,matmul-performance-fp16,3200,rocBLAS (TFLOPS),975.804392,954.222435,0.977882906474969
+03-matrix-multiplication,matmul-performance-fp16,3328,rocBLAS (TFLOPS),1016.534533,985.536144,0.969505818057634
+03-matrix-multiplication,matmul-performance-fp16,3456,rocBLAS (TFLOPS),1032.976138,1029.119583,0.9962665594507663
+03-matrix-multiplication,matmul-performance-fp16,3584,rocBLAS (TFLOPS),1128.343074,1127.783313,0.9995039088616766
+03-matrix-multiplication,matmul-performance-fp16,3712,rocBLAS (TFLOPS),1028.078928,1026.222479,0.99819425440067
+03-matrix-multiplication,matmul-performance-fp16,3840,rocBLAS (TFLOPS),1023.361509,1018.391964,0.9951439008050479
+03-matrix-multiplication,matmul-performance-fp16,3968,rocBLAS (TFLOPS),1137.576264,1101.864242,0.96860692058181
+03-matrix-multiplication,matmul-performance-fp16,4096,rocBLAS (TFLOPS),1174.07978,1173.27795,0.9993170566313644
+03-matrix-multiplication,matmul-performance-fp16,256,Triton (TFLOPS),4.848906,4.821039,0.9942529304548282
+03-matrix-multiplication,matmul-performance-fp16,384,Triton (TFLOPS),14.518745,14.371345,0.9898476073517374
+03-matrix-multiplication,matmul-performance-fp16,512,Triton (TFLOPS),30.783882,30.504029,0.9909091062654152
+03-matrix-multiplication,matmul-performance-fp16,640,Triton (TFLOPS),53.933547,53.498775,0.9919387463984152
+03-matrix-multiplication,matmul-performance-fp16,768,Triton (TFLOPS),82.062468,82.360879,1.003636388318226
+03-matrix-multiplication,matmul-performance-fp16,896,Triton (TFLOPS),117.526855,117.921828,1.0033607042407457
+03-matrix-multiplication,matmul-performance-fp16,1024,Triton (TFLOPS),162.688156,163.182653,1.0030395390307332
+03-matrix-multiplication,matmul-performance-fp16,1152,Triton (TFLOPS),204.936167,205.487075,1.0026881931484548
+03-matrix-multiplication,matmul-performance-fp16,1280,Triton (TFLOPS),257.635394,258.907648,1.0049381957201113
+03-matrix-multiplication,matmul-performance-fp16,1408,Triton (TFLOPS),320.104269,320.104269,1.0
+03-matrix-multiplication,matmul-performance-fp16,1536,Triton (TFLOPS),351.151021,352.500228,1.0038422414269443
+03-matrix-multiplication,matmul-performance-fp16,1664,Triton (TFLOPS),399.258476,399.258476,1.0
+03-matrix-multiplication,matmul-performance-fp16,1792,Triton (TFLOPS),447.479396,448.176409,1.0015576426674178
+03-matrix-multiplication,matmul-performance-fp16,1920,Triton (TFLOPS),504.123084,501.977863,0.9957446483446492
+03-matrix-multiplication,matmul-performance-fp16,2048,Triton (TFLOPS),587.546843,585.145407,0.9959127752474367
+03-matrix-multiplication,matmul-performance-fp16,2176,Triton (TFLOPS),505.547333,503.582974,0.9961143915282014
+03-matrix-multiplication,matmul-performance-fp16,2304,Triton (TFLOPS),572.579789,569.394351,0.994436691512351
+03-matrix-multiplication,matmul-performance-fp16,2432,Triton (TFLOPS),640.429452,639.290928,0.9982222491541505
+03-matrix-multiplication,matmul-performance-fp16,2560,Triton (TFLOPS),712.710975,712.105925,0.9991510583936216
+03-matrix-multiplication,matmul-performance-fp16,2688,Triton (TFLOPS),692.149836,729.591444,1.0540946570418606
+03-matrix-multiplication,matmul-performance-fp16,2816,Triton (TFLOPS),794.678788,792.408726,0.997143421928106
+03-matrix-multiplication,matmul-performance-fp16,2944,Triton (TFLOPS),622.950416,620.217258,0.9956125593148332
+03-matrix-multiplication,matmul-performance-fp16,3072,Triton (TFLOPS),679.264993,678.303442,0.9985844243264278
+03-matrix-multiplication,matmul-performance-fp16,3200,Triton (TFLOPS),706.199308,705.591013,0.9991386355195919
+03-matrix-multiplication,matmul-performance-fp16,3328,Triton (TFLOPS),758.419041,755.314667,0.9959067826199264
+03-matrix-multiplication,matmul-performance-fp16,3456,Triton (TFLOPS),764.121797,749.008664,0.9802215653848178
+03-matrix-multiplication,matmul-performance-fp16,3584,Triton (TFLOPS),823.84899,807.229115,0.9798265517082202
+03-matrix-multiplication,matmul-performance-fp16,3712,Triton (TFLOPS),834.917131,827.35404,0.9909415069841225
+03-matrix-multiplication,matmul-performance-fp16,3840,Triton (TFLOPS),893.383644,886.946423,0.9927945613922612
+03-matrix-multiplication,matmul-performance-fp16,3968,Triton (TFLOPS),912.588334,909.930125,0.9970871762206857
+03-matrix-multiplication,matmul-performance-fp16,4096,Triton (TFLOPS),979.740285,979.461036,0.9997149765052277
+03-matrix-multiplication,matmul-performance-fp8,256,N,256.0,256.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,384,N,384.0,384.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,512,N,512.0,512.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,640,N,640.0,640.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,768,N,768.0,768.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,896,N,896.0,896.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1024,N,1024.0,1024.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1152,N,1152.0,1152.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1280,N,1280.0,1280.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1408,N,1408.0,1408.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1536,N,1536.0,1536.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1664,N,1664.0,1664.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1792,N,1792.0,1792.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1920,N,1920.0,1920.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2048,N,2048.0,2048.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2176,N,2176.0,2176.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2304,N,2304.0,2304.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2432,N,2432.0,2432.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2560,N,2560.0,2560.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2688,N,2688.0,2688.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2816,N,2816.0,2816.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2944,N,2944.0,2944.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3072,N,3072.0,3072.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3200,N,3200.0,3200.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3328,N,3328.0,3328.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3456,N,3456.0,3456.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3584,N,3584.0,3584.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3712,N,3712.0,3712.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3840,N,3840.0,3840.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3968,N,3968.0,3968.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,4096,N,4096.0,4096.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,256,K,256.0,256.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,384,K,384.0,384.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,512,K,512.0,512.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,640,K,640.0,640.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,768,K,768.0,768.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,896,K,896.0,896.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1024,K,1024.0,1024.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1152,K,1152.0,1152.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1280,K,1280.0,1280.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1408,K,1408.0,1408.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1536,K,1536.0,1536.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1664,K,1664.0,1664.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1792,K,1792.0,1792.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,1920,K,1920.0,1920.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2048,K,2048.0,2048.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2176,K,2176.0,2176.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2304,K,2304.0,2304.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2432,K,2432.0,2432.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2560,K,2560.0,2560.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2688,K,2688.0,2688.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2816,K,2816.0,2816.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,2944,K,2944.0,2944.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3072,K,3072.0,3072.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3200,K,3200.0,3200.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3328,K,3328.0,3328.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3456,K,3456.0,3456.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3584,K,3584.0,3584.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3712,K,3712.0,3712.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3840,K,3840.0,3840.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,3968,K,3968.0,3968.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,4096,K,4096.0,4096.0,1.0
+03-matrix-multiplication,matmul-performance-fp8,256,Triton (TFLOPS),4.993219,4.877098,0.9767442605661799
+03-matrix-multiplication,matmul-performance-fp8,384,Triton (TFLOPS),16.556463,15.995227,0.9661016969626905
+03-matrix-multiplication,matmul-performance-fp8,512,Triton (TFLOPS),35.887092,34.065411,0.9492385451571277
+03-matrix-multiplication,matmul-performance-fp8,640,Triton (TFLOPS),60.67446,59.308596,0.9774886500844012
+03-matrix-multiplication,matmul-performance-fp8,768,Triton (TFLOPS),89.877939,89.170242,0.9921260210472784
+03-matrix-multiplication,matmul-performance-fp8,896,Triton (TFLOPS),131.26335,130.312159,0.9927535675418919
+03-matrix-multiplication,matmul-performance-fp8,1024,Triton (TFLOPS),181.375311,180.158018,0.9932885407981464
+03-matrix-multiplication,matmul-performance-fp8,1152,Triton (TFLOPS),240.381102,238.860061,0.9936723769574864
+03-matrix-multiplication,matmul-performance-fp8,1280,Triton (TFLOPS),296.207914,294.543812,0.9943819799493946
+03-matrix-multiplication,matmul-performance-fp8,1408,Triton (TFLOPS),382.37113,380.261462,0.9944826692328994
+03-matrix-multiplication,matmul-performance-fp8,1536,Triton (TFLOPS),397.333345,397.355133,1.0000548355688597
+03-matrix-multiplication,matmul-performance-fp8,1664,Triton (TFLOPS),470.147234,470.147234,1.0
+03-matrix-multiplication,matmul-performance-fp8,1792,Triton (TFLOPS),559.784539,557.614815,0.9961240015598216
+03-matrix-multiplication,matmul-performance-fp8,1920,Triton (TFLOPS),648.158226,646.973284,0.9981718321970352
+03-matrix-multiplication,matmul-performance-fp8,2048,Triton (TFLOPS),776.666753,776.666753,1.0
+03-matrix-multiplication,matmul-performance-fp8,2176,Triton (TFLOPS),622.932747,621.411173,0.9975574024526279
+03-matrix-multiplication,matmul-performance-fp8,2304,Triton (TFLOPS),699.690496,698.073127,0.9976884508089702
+03-matrix-multiplication,matmul-performance-fp8,2432,Triton (TFLOPS),783.02506,782.60969,0.9994695316647975
+03-matrix-multiplication,matmul-performance-fp8,2560,Triton (TFLOPS),875.637551,873.790574,0.9978907060371146
+03-matrix-multiplication,matmul-performance-fp8,2688,Triton (TFLOPS),954.853751,954.83023,0.9999753669083089
+03-matrix-multiplication,matmul-performance-fp8,2816,Triton (TFLOPS),1034.776415,1038.602571,1.0036975678460935
+03-matrix-multiplication,matmul-performance-fp8,2944,Triton (TFLOPS),890.301778,892.169529,1.0020978852858138
+03-matrix-multiplication,matmul-performance-fp8,3072,Triton (TFLOPS),982.080957,984.081106,1.002036643706146
+03-matrix-multiplication,matmul-performance-fp8,3200,Triton (TFLOPS),1035.651054,1043.566918,1.0076433698101561
+03-matrix-multiplication,matmul-performance-fp8,3328,Triton (TFLOPS),1127.20322,1129.950267,1.0024370467997774
+03-matrix-multiplication,matmul-performance-fp8,3456,Triton (TFLOPS),1055.709568,1064.970173,1.0087719248557572
+03-matrix-multiplication,matmul-performance-fp8,3584,Triton (TFLOPS),1127.783313,1127.797208,1.0000123206291847
+03-matrix-multiplication,matmul-performance-fp8,3712,Triton (TFLOPS),1133.07205,1117.720279,0.986451196108844
+03-matrix-multiplication,matmul-performance-fp8,3840,Triton (TFLOPS),1178.665807,1183.086358,1.0037504702128004
+03-matrix-multiplication,matmul-performance-fp8,3968,Triton (TFLOPS),1211.237879,1217.374235,1.0050661856819292
+03-matrix-multiplication,matmul-performance-fp8,4096,Triton (TFLOPS),1312.931223,1307.945871,0.9962028841171064
+05-layer-norm,layer-norm-backward,1024,Triton (GB/s),28.348591,28.392088,1.0015343619723465
+05-layer-norm,layer-norm-backward,1536,Triton (GB/s),38.934365,39.561959,1.0161192817707443
+05-layer-norm,layer-norm-backward,2048,Triton (GB/s),49.213108,49.11133,0.9979318924543438
+05-layer-norm,layer-norm-backward,2560,Triton (GB/s),55.756068,56.253575,1.0089229211787316
+05-layer-norm,layer-norm-backward,3072,Triton (GB/s),63.177218,63.185734,1.0001347954257813
+05-layer-norm,layer-norm-backward,3584,Triton (GB/s),70.763754,70.819483,1.000787535946722
+05-layer-norm,layer-norm-backward,4096,Triton (GB/s),74.748568,74.589104,0.9978666614723642
+05-layer-norm,layer-norm-backward,4608,Triton (GB/s),85.406247,85.383065,0.9997285678645967
+05-layer-norm,layer-norm-backward,5120,Triton (GB/s),90.80598,90.411891,0.9956600985970306
+05-layer-norm,layer-norm-backward,5632,Triton (GB/s),94.064871,94.362427,1.003163306310174
+05-layer-norm,layer-norm-backward,6144,Triton (GB/s),97.304792,97.385118,1.000825509189722
+05-layer-norm,layer-norm-backward,6656,Triton (GB/s),100.565884,100.013762,0.9945098478923529
+05-layer-norm,layer-norm-backward,7168,Triton (GB/s),101.655775,101.955802,1.002951401432924
+05-layer-norm,layer-norm-backward,7680,Triton (GB/s),105.097281,105.548652,1.0042947923647998
+05-layer-norm,layer-norm-backward,8192,Triton (GB/s),110.162889,110.271467,1.000985613222253
+05-layer-norm,layer-norm-backward,8704,Triton (GB/s),187.342547,190.845786,1.0186996443472076
+05-layer-norm,layer-norm-backward,9216,Triton (GB/s),200.079875,199.172168,0.9954632768538065
+05-layer-norm,layer-norm-backward,9728,Triton (GB/s),201.555727,197.235724,0.9785667067649237
+05-layer-norm,layer-norm-backward,10240,Triton (GB/s),206.549826,204.465539,0.989909035314317
+05-layer-norm,layer-norm-backward,10752,Triton (GB/s),207.725159,205.199022,0.9878390416829578
+05-layer-norm,layer-norm-backward,11264,Triton (GB/s),208.786501,208.218077,0.9972774868237291
+05-layer-norm,layer-norm-backward,11776,Triton (GB/s),213.054439,212.828748,0.9989406885814756
+05-layer-norm,layer-norm-backward,12288,Triton (GB/s),220.20684,220.033553,0.9992130716738863
+05-layer-norm,layer-norm-backward,12800,Triton (GB/s),222.091313,219.751704,0.9894655537472552
+05-layer-norm,layer-norm-backward,13312,Triton (GB/s),221.846809,225.610321,1.0169644630768613
+05-layer-norm,layer-norm-backward,13824,Triton (GB/s),225.241202,219.529955,0.9746438620053183
+05-layer-norm,layer-norm-backward,14336,Triton (GB/s),222.266086,232.455274,1.0458422973264576
+05-layer-norm,layer-norm-backward,14848,Triton (GB/s),230.032999,226.523014,0.9847413848653949
+05-layer-norm,layer-norm-backward,15360,Triton (GB/s),232.612832,230.713462,0.9918346293122814
+05-layer-norm,layer-norm-backward,15872,Triton (GB/s),234.139469,232.892516,0.9946743152475502
+05-layer-norm,layer-norm-backward,1024,Torch (GB/s),674.325417,681.631205,1.0108342171536446
+05-layer-norm,layer-norm-backward,1536,Torch (GB/s),863.420321,876.227005,1.014832502419178
+05-layer-norm,layer-norm-backward,2048,Torch (GB/s),1058.254597,1081.912414,1.0223555060068403
+05-layer-norm,layer-norm-backward,2560,Torch (GB/s),1073.627285,1081.006223,1.0068729046877753
+05-layer-norm,layer-norm-backward,3072,Torch (GB/s),1117.471194,1137.67829,1.018082878653604
+05-layer-norm,layer-norm-backward,3584,Torch (GB/s),1165.685761,1188.332401,1.0194277400974445
+05-layer-norm,layer-norm-backward,4096,Torch (GB/s),1289.877029,1287.896706,0.9984647195387801
+05-layer-norm,layer-norm-backward,4608,Torch (GB/s),1200.137857,1217.68806,1.0146234892080401
+05-layer-norm,layer-norm-backward,5120,Torch (GB/s),1175.962103,1173.779141,0.9981436799753741
+05-layer-norm,layer-norm-backward,5632,Torch (GB/s),1210.096358,1212.428346,1.001927109345122
+05-layer-norm,layer-norm-backward,6144,Torch (GB/s),1250.776147,1252.85172,1.0016594280319289
+05-layer-norm,layer-norm-backward,6656,Torch (GB/s),1302.361162,1308.612396,1.0047999235407175
+05-layer-norm,layer-norm-backward,7168,Torch (GB/s),1267.69932,1272.093358,1.0034661515792247
+05-layer-norm,layer-norm-backward,7680,Torch (GB/s),1247.306637,1251.939748,1.0037144923810744
+05-layer-norm,layer-norm-backward,8192,Torch (GB/s),1277.76916,1294.863022,1.0133778952686572
+05-layer-norm,layer-norm-backward,8704,Torch (GB/s),1237.322283,1254.741048,1.0140777914043273
+05-layer-norm,layer-norm-backward,9216,Torch (GB/s),1231.191295,1252.986938,1.017702889135518
+05-layer-norm,layer-norm-backward,9728,Torch (GB/s),1232.588532,1211.108943,0.9825735933425024
+05-layer-norm,layer-norm-backward,10240,Torch (GB/s),1202.713789,1203.634215,1.0007652909681575
+05-layer-norm,layer-norm-backward,10752,Torch (GB/s),1203.272955,1203.278426,1.0000045467655343
+05-layer-norm,layer-norm-backward,11264,Torch (GB/s),1213.491329,1212.216005,0.9989490456425009
+05-layer-norm,layer-norm-backward,11776,Torch (GB/s),1201.846206,1203.445468,1.0013306710892091
+05-layer-norm,layer-norm-backward,12288,Torch (GB/s),1226.19555,1212.411532,0.988758711446963
+05-layer-norm,layer-norm-backward,12800,Torch (GB/s),1168.013167,1155.659463,0.9894233178623062
+05-layer-norm,layer-norm-backward,13312,Torch (GB/s),1177.9971,1160.772857,0.9853783655324787
+05-layer-norm,layer-norm-backward,13824,Torch (GB/s),1126.745773,1128.088901,1.0011920417472913
+05-layer-norm,layer-norm-backward,14336,Torch (GB/s),1139.896643,1157.266004,1.0152376630869682
+05-layer-norm,layer-norm-backward,14848,Torch (GB/s),1120.979041,1121.671592,1.00061780905322
+05-layer-norm,layer-norm-backward,15360,Torch (GB/s),1094.791385,1094.664412,0.9998840208264884
+05-layer-norm,layer-norm-backward,15872,Torch (GB/s),1109.27923,1106.008125,0.9970511437413283
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,1024,Triton [FP16] (TFLOPS),227.751057,233.126336,1.0236015545692945
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,2048,Triton [FP16] (TFLOPS),315.968813,312.51873,0.9890809381874027
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,4096,Triton [FP16] (TFLOPS),373.789635,370.889916,0.9922423771863017
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,8192,Triton [FP16] (TFLOPS),507.905612,506.72754,0.9976805296650275
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,16384,Triton [FP16] (TFLOPS),554.091281,552.403652,0.9969542401083189
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,1024,Triton [FP8] (TFLOPS),313.596911,306.228765,0.9765044050449847
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,2048,Triton [FP8] (TFLOPS),417.06035,405.600303,0.9725218496555713
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,4096,Triton [FP8] (TFLOPS),470.929807,456.03956,0.968381175328747
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,8192,Triton [FP8] (TFLOPS),648.506171,637.063755,0.9823557330497631
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False,16384,Triton [FP8] (TFLOPS),812.382457,806.933014,0.9932920227990594
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,1024,Triton [FP16] (TFLOPS),471.265144,471.334702,1.0001475984398285
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,2048,Triton [FP16] (TFLOPS),542.797872,535.964154,0.9874101975108701
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,4096,Triton [FP16] (TFLOPS),565.357434,558.003044,0.9869916099838532
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,8192,Triton [FP16] (TFLOPS),615.499427,604.935676,0.9828371066866972
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,16384,Triton [FP16] (TFLOPS),641.915826,630.032574,0.9814878345124333
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,1024,Triton [FP8] (TFLOPS),642.905289,618.995627,0.9628099777539705
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,2048,Triton [FP8] (TFLOPS),784.084821,783.268125,0.9989584086081932
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,4096,Triton [FP8] (TFLOPS),840.207907,817.03677,0.9724221388456894
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,8192,Triton [FP8] (TFLOPS),883.576716,867.659631,0.9819856219479645
+06-fused-attention,fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False,16384,Triton [FP8] (TFLOPS),911.685526,889.13332,0.9752631742450193
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,1024,Triton [FP16] (TFLOPS),175.264163,172.983178,0.9869854455071914
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,2048,Triton [FP16] (TFLOPS),232.20481,225.425122,0.9708029820743161
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,4096,Triton [FP16] (TFLOPS),263.640554,255.447904,0.9689249249567272
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,8192,Triton [FP16] (TFLOPS),318.152669,312.307615,0.9816281472087854
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,16384,Triton [FP16] (TFLOPS),339.767974,341.486047,1.005056606659461
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,1024,Triton [FP8] (TFLOPS),181.677463,178.866179,0.9845259618139868
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,2048,Triton [FP8] (TFLOPS),232.355178,225.619754,0.9710123782995703
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,4096,Triton [FP8] (TFLOPS),263.871366,255.68699,0.968983462949898
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,8192,Triton [FP8] (TFLOPS),317.266817,311.705308,0.9824705619938816
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False,16384,Triton [FP8] (TFLOPS),339.692385,339.959577,1.000786570473165
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,1024,Triton [FP16] (TFLOPS),285.196157,285.002965,0.9993225995678475
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,2048,Triton [FP16] (TFLOPS),333.327434,335.051347,1.0051718305310569
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,4096,Triton [FP16] (TFLOPS),358.380835,356.164326,0.9938152133609489
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,8192,Triton [FP16] (TFLOPS),382.246613,378.527665,0.9902708150353186
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,16384,Triton [FP16] (TFLOPS),383.33317,393.96256,1.0277288552931645
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,1024,Triton [FP8] (TFLOPS),286.861795,284.926277,0.9932527857186422
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,2048,Triton [FP8] (TFLOPS),329.052185,328.969094,0.9997474838223608
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,4096,Triton [FP8] (TFLOPS),356.946804,362.170024,1.0146330487945763
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,8192,Triton [FP8] (TFLOPS),383.08281,381.254623,0.9952276976354015
+06-fused-attention,fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False,16384,Triton [FP8] (TFLOPS),405.992757,389.631351,0.959700251499807
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,1024,Triton [FP16] (TFLOPS),277.661092,280.58042,1.010513997402272
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,2048,Triton [FP16] (TFLOPS),351.409705,354.522825,1.0088589471369325
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,4096,Triton [FP16] (TFLOPS),394.534543,399.070021,1.0114957690789574
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,8192,Triton [FP16] (TFLOPS),524.217399,530.445137,1.0118800673382458
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,16384,Triton [FP16] (TFLOPS),588.717119,588.24254,0.999193875998024
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,1024,Triton [FP8] (TFLOPS),435.115186,435.558161,1.001018063754732
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,2048,Triton [FP8] (TFLOPS),148.278602,150.084431,1.0121786217002504
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,4096,Triton [FP8] (TFLOPS),648.30393,649.923467,1.0024981138090585
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,8192,Triton [FP8] (TFLOPS),896.121346,897.108583,1.0011016778078177
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False,16384,Triton [FP8] (TFLOPS),1107.802026,1115.439535,1.0068942905146843
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,1024,Triton [FP16] (TFLOPS),552.357156,548.176107,0.9924305334789579
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,2048,Triton [FP16] (TFLOPS),582.870048,572.926239,0.9829399211125702
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,4096,Triton [FP16] (TFLOPS),614.219438,607.68554,0.9893622741389047
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,8192,Triton [FP16] (TFLOPS),669.583664,645.75562,0.964413641967227
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,16384,Triton [FP16] (TFLOPS),671.237225,687.501855,1.024230822419004
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,1024,Triton [FP8] (TFLOPS),899.314125,893.526174,0.9935640385944121
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,2048,Triton [FP8] (TFLOPS),995.928952,993.623828,0.9976854533695693
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,4096,Triton [FP8] (TFLOPS),1125.709775,1119.770606,0.9947240673112215
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,8192,Triton [FP8] (TFLOPS),1188.408445,1205.604634,1.0144699316740382
+06-fused-attention,fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False,16384,Triton [FP8] (TFLOPS),1257.305867,1250.308721,0.9944348100301993
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,1024,Triton [FP16] (TFLOPS),188.626488,181.188175,0.9605659147934728
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,2048,Triton [FP16] (TFLOPS),260.222159,250.47304,0.9625354003768758
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,4096,Triton [FP16] (TFLOPS),311.434084,303.71278,0.9752072608725769
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,8192,Triton [FP16] (TFLOPS),359.128576,358.085587,0.9970957783097716
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,16384,Triton [FP16] (TFLOPS),392.331338,387.208132,0.9869416345221955
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,1024,Triton [FP8] (TFLOPS),188.695219,181.302408,0.9608214185861276
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,2048,Triton [FP8] (TFLOPS),257.964244,250.862312,0.9724693163289715
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,4096,Triton [FP8] (TFLOPS),311.926291,303.275181,0.972265531153961
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,8192,Triton [FP8] (TFLOPS),363.666267,357.451673,0.9829112717787488
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False,16384,Triton [FP8] (TFLOPS),392.219384,390.08144,0.9945491118307401
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,1024,Triton [FP16] (TFLOPS),313.874846,319.106455,1.0166678186120082
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,2048,Triton [FP16] (TFLOPS),362.474288,365.468612,1.0082607900729224
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,4096,Triton [FP16] (TFLOPS),411.633508,411.288769,0.9991625098703092
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,8192,Triton [FP16] (TFLOPS),441.84062,441.555653,0.9993550457176165
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,16384,Triton [FP16] (TFLOPS),459.351847,466.125831,1.0147468308753747
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,1024,Triton [FP8] (TFLOPS),300.286463,301.084038,1.0026560471358976
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,2048,Triton [FP8] (TFLOPS),362.182093,367.905666,1.015803025910505
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,4096,Triton [FP8] (TFLOPS),408.368743,410.131924,1.0043176198722927
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,8192,Triton [FP8] (TFLOPS),442.570005,444.654215,1.0047093340634325
+06-fused-attention,fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False,16384,Triton [FP8] (TFLOPS),459.274114,451.258355,0.982546895730335
+08-grouped-gemm,group-gemm-performance,128,cuBLAS (runtime(ms)),0.018801,0.02164,1.1510026062443488
+08-grouped-gemm,group-gemm-performance,256,cuBLAS (runtime(ms)),0.02076,0.020641,0.9942678227360308
+08-grouped-gemm,group-gemm-performance,512,cuBLAS (runtime(ms)),0.024,0.02388,0.9949999999999999
+08-grouped-gemm,group-gemm-performance,1024,cuBLAS (runtime(ms)),0.03996,0.04004,1.002002002002002
+08-grouped-gemm,group-gemm-performance,128,Triton (runtime(ms)),0.00944,0.00964,1.021186440677966
+08-grouped-gemm,group-gemm-performance,256,Triton (runtime(ms)),0.01068,0.010401,0.9738764044943821
+08-grouped-gemm,group-gemm-performance,512,Triton (runtime(ms)),0.01304,0.0128,0.98159509202454
+08-grouped-gemm,group-gemm-performance,1024,Triton (runtime(ms)),0.02972,0.02988,1.0053835800807538
+08-grouped-gemm,group-gemm-performance-m-8192-k-8192,128,cuBLAS (runtime(ms)),0.204282,0.203921,0.9982328350025944
+08-grouped-gemm,group-gemm-performance-m-8192-k-8192,256,cuBLAS (runtime(ms)),0.244822,0.244502,0.9986929279231441
+08-grouped-gemm,group-gemm-performance-m-8192-k-8192,512,cuBLAS (runtime(ms)),0.382683,0.375943,0.9823875113344466
+08-grouped-gemm,group-gemm-performance-m-8192-k-8192,1024,cuBLAS (runtime(ms)),0.550365,0.541725,0.984301327300973
+08-grouped-gemm,group-gemm-performance-m-8192-k-8192,128,Triton (runtime(ms)),0.186802,0.186161,0.9965685592231346
+08-grouped-gemm,group-gemm-performance-m-8192-k-8192,256,Triton (runtime(ms)),0.322723,0.323042,1.0009884637909292
+08-grouped-gemm,group-gemm-performance-m-8192-k-8192,512,Triton (runtime(ms)),0.553965,0.547245,0.987869269719206
+08-grouped-gemm,group-gemm-performance-m-8192-k-8192,1024,Triton (runtime(ms)),1.038909,1.040249,1.001289814603589

@@ -1,0 +1,6 @@
+{"event":"compile","kernel":"grouped_matmul_kernel","mode":"passthrough","pid":2766723,"processor":"gfx950","session":"grouped_matmul_kernel-gfx950-4c1541b9c5cd991f","ts":1798059396.432023,"used":"reference"}
+{"event":"compile","kernel":"grouped_matmul_kernel","mode":"passthrough","pid":2766723,"processor":"gfx950","session":"grouped_matmul_kernel-gfx950-594cdd9ce3bf5129","ts":1798059396.7482526,"used":"reference"}
+{"event":"compile","kernel":"grouped_matmul_kernel","mode":"passthrough","pid":2766723,"processor":"gfx950","session":"grouped_matmul_kernel-gfx950-3395b36b6581d9d1","ts":1798059397.0008392,"used":"reference"}
+{"event":"compile","kernel":"grouped_matmul_kernel","mode":"passthrough","pid":2766723,"processor":"gfx950","session":"grouped_matmul_kernel-gfx950-0b18b66a5527ae21","ts":1798059397.2547762,"used":"reference"}
+{"event":"compile","kernel":"grouped_matmul_kernel","mode":"passthrough","pid":2766723,"processor":"gfx950","session":"grouped_matmul_kernel-gfx950-39c531fefce04ddc","ts":1798059397.6090245,"used":"reference"}
+{"event":"compile","kernel":"grouped_matmul_kernel","mode":"passthrough","pid":2766723,"processor":"gfx950","session":"grouped_matmul_kernel-gfx950-7c1cb18a99d94e9b","ts":1798059397.9031093,"used":"reference"}

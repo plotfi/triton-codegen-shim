@@ -1,0 +1,42 @@
+{
+  "assembled": true,
+  "candidate_stats": {
+    "agpr": 0,
+    "instructions": 793,
+    "lds_bytes": 32,
+    "mix": {
+      "barrier": 6,
+      "branch": 15,
+      "lds": 8,
+      "nop": 46,
+      "salu": 76,
+      "smem": 5,
+      "valu": 585,
+      "vmem": 28,
+      "wait": 24
+    },
+    "occupancy": 12,
+    "scratch_bytes": 0,
+    "total_sgpr": 38,
+    "total_vgpr": 40,
+    "vgpr": 40
+  },
+  "compatibility": {
+    "errors": [],
+    "ok": true,
+    "warnings": []
+  },
+  "delta": {
+    "agpr": 0,
+    "instructions": 336,
+    "lds_bytes": 0,
+    "occupancy": 4,
+    "scratch_bytes": 0,
+    "total_sgpr": 0,
+    "total_vgpr": -17,
+    "vgpr": -17
+  },
+  "object_bytes": 11104,
+  "ok": true,
+  "source": "candidate.s"
+}

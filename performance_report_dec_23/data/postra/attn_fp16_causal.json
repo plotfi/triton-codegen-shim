@@ -1,0 +1,116 @@
+{
+  "bench": "benches/attention.py",
+  "trials": 5,
+  "rep": 300,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-attn_fp16_causal-pin"
+      },
+      "trials": 5,
+      "median_ms": 0.739005982875824,
+      "min_ms": 0.7345860004425049,
+      "max_ms": 0.7406859993934631,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_attn_fwd-gfx950-5885f59b85f1eade": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.7345860004425049,
+        0.7377259731292725,
+        0.739005982875824,
+        0.7406859993934631,
+        0.7391460239887238
+      ]
+    },
+    "pin_bu": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-attn_fp16_causal-pinbu",
+        "EXTRA_LLVM_FN_ATTRS": "amdgpu-post-ra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 0.7424860000610352,
+      "min_ms": 0.7410860061645508,
+      "max_ms": 0.7435864806175232,
+      "speedup_vs_pin": 0.9953130197944134,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-aad026b44e347102": "reference"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.7424860000610352,
+        0.7419860064983368,
+        0.7410860061645508,
+        0.7435864806175232,
+        0.7428060173988342
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-attn_fp16_causal-tip",
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.7394059896469116,
+      "min_ms": 0.7377669811248779,
+      "max_ms": 0.7404459714889526,
+      "speedup_vs_pin": 0.9994590160524955,
+      "separated": false,
+      "used": {
+        "_attn_fwd-gfx950-5885f59b85f1eade": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.7404459714889526,
+        0.7402459979057312,
+        0.7394059896469116,
+        0.7377669811248779,
+        0.7378060221672058
+      ]
+    },
+    "tip_bu": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-attn_fp16_causal-tipbu",
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so",
+        "EXTRA_LLVM_FN_ATTRS": "amdgpu-post-ra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 0.7423255145549774,
+      "min_ms": 0.7420060038566589,
+      "max_ms": 0.7428260147571564,
+      "speedup_vs_pin": 0.9955281994030025,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-aad026b44e347102": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.742246001958847,
+        0.7423255145549774,
+        0.7426859736442566,
+        0.7428260147571564,
+        0.7420060038566589
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "agpr": 0,
+  "instructions": 929,
+  "lds_bytes": 16384,
+  "mix": {
+    "barrier": 7,
+    "branch": 4,
+    "lds": 36,
+    "matrix": 16,
+    "nop": 4,
+    "salu": 105,
+    "smem": 4,
+    "valu": 716,
+    "vmem": 13,
+    "wait": 24
+  },
+  "occupancy": 3,
+  "scratch_bytes": 0,
+  "total_sgpr": 34,
+  "total_vgpr": 130,
+  "vgpr": 130
+}

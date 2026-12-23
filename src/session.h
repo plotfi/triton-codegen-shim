@@ -1,7 +1,7 @@
 // Sessions: one directory per (kernel bitcode, codegen options), stable across
 // processes so offline agents and later compiles meet at the same place.
 //
-//   <workdir>/<kernel>-<processor>-<key16>/
+//   <workdir>/<kernel>-<processor>-<key16>/   (key ignores debug info)
 //     input.bc input.ll options.json meta.json     written by the shim
 //     reference.s reference.stats.json              reference backend output
 //     candidate_lib.s compare.json                  compare mode

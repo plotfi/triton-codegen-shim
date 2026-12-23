@@ -1,0 +1,40 @@
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-amdgpu-static/lib/libLLVMAMDGPUCodeGen.a
+[295/305] Building CXX object lib/Target/AMDGPU/AsmParser/CMakeFiles/LLVMAMDGPUAsmParser.dir/AMDGPUAsmParser.cpp.o
+[296/305] Linking CXX static library lib/libLLVMAMDGPUAsmParser.a
+[296/305] cd /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/lib/Target/AMDGPU/AsmParser && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="LLVMAMDGPUAsmParser" -P /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-amdgpu-static/lib/libLLVMAMDGPUAsmParser.a
+[297/305] cd /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/tools/opt && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="LLVMOptDriver" -P /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Up-to-date: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-amdgpu-static/lib/libLLVMOptDriver.a
+[299/305] Building CXX object lib/Target/AMDGPU/Disassembler/CMakeFiles/LLVMAMDGPUDisassembler.dir/AMDGPUDisassembler.cpp.o
+[300/305] Linking CXX static library lib/libLLVMAMDGPUDisassembler.a
+[300/305] cd /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/lib/Target/AMDGPU/Disassembler && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="LLVMAMDGPUDisassembler" -P /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-amdgpu-static/lib/libLLVMAMDGPUDisassembler.a
+[302/305] Linking CXX shared library lib/libLTO.so.24.0git
+[303/305] Creating library symlink lib/libLTO.so
+[303/305] cd /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/tools/lto && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="LTO" -P /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-amdgpu-static/lib/libLTO.so.24.0git
+-- Set non-toolchain portion of runtime path of "/home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-amdgpu-static/lib/libLTO.so.24.0git" to "$ORIGIN/../lib:$ORIGIN/../lib/"
+-- Up-to-date: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-amdgpu-static/lib/libLTO.so
+-- Up-to-date: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-amdgpu-static/include/llvm-c/lto.h
+[304/305] cd /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static && /usr/bin/cmake -DCMAKE_INSTALL_COMPONENT="llvm-libraries" -P /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-amdgpu-static/cmake_install.cmake
+-- Install configuration: "Release"
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-triton-amd-codegen
+ninja: Entering directory `/home/plotfi/TRITON_AMD/triton/llvm-project-patched/build-triton-amd-codegen'
+[1/5] Building CXX object CMakeFiles/triton_amd_codegen.dir/home/plotfi/TRITON_AMD/triton/lib/Tools/LLVMOptions.cpp.o
+[2/5] Building CXX object CMakeFiles/triton_amd_codegen.dir/DAGBuilder.cpp.o
+[3/5] Building CXX object CMakeFiles/triton_amd_codegen.dir/amdgpu_codegen.cc.o
+[4/5] Linking CXX shared library libtriton_amd_codegen.so
+[4/5] Install the project...
+-- Install configuration: "Release"
+-- Installing: /home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-triton-amd-codegen/lib/libtriton_amd_codegen.so
+loaded OK, revision: llvm-600658415dd1-1
+exports: triton_amdgpu_assemble triton_amdgpu_compile triton_amdgpu_free triton_amdgpu_revision triton_amdgpu_translate_mir_to_asm triton_amdgpu_translate_to_mir 
+
+export TRITON_AMD_CODEGEN_PATH=/home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-triton-amd-codegen/lib/libtriton_amd_codegen.so

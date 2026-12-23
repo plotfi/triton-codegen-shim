@@ -1,0 +1,84 @@
+{
+  "bench": "performance_report_dec_23/benches/attention.py",
+  "trials": 5,
+  "rep": 200,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 5,
+      "median_ms": 0.6095245182514191,
+      "min_ms": 0.6078850030899048,
+      "max_ms": 0.6123650074005127,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.6095245182514191,
+        0.6123650074005127,
+        0.6084049940109253,
+        0.610925018787384,
+        0.6078850030899048
+      ]
+    },
+    "base293": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.6107649803161621,
+      "min_ms": 0.60732501745224,
+      "max_ms": 0.6112449765205383,
+      "speedup_vs_pin": 0.9979690026364955,
+      "separated": false,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6107649803161621,
+        0.60732501745224,
+        0.6112449765205383,
+        0.6079249978065491,
+        0.611065000295639
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.6393050253391266,
+      "min_ms": 0.6385239958763123,
+      "max_ms": 0.6412850022315979,
+      "speedup_vs_pin": 0.9534173736990256,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6385239958763123,
+        0.6412850022315979,
+        0.6393050253391266,
+        0.6410449743270874,
+        0.6390039920806885
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}
