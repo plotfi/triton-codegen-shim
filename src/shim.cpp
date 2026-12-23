@@ -35,6 +35,7 @@ struct Config {
   bool record = true;
   std::string referencePath;
   std::string candidatePath;
+  std::string candidateFlags; // extra LLVM flags for the candidate library only
   std::string agentCommand;
   double agentTimeout = 1800;
   bool returnCandidate = false; // compare mode
@@ -57,6 +58,7 @@ const Config &config() {
     c.record = envFlag("SHIM_RECORD", true);
     c.referencePath = env("SHIM_REFERENCE_LIB", SHIM_DEFAULT_REFERENCE_LIB);
     c.candidatePath = env("SHIM_CANDIDATE_LIB");
+    c.candidateFlags = env("SHIM_CANDIDATE_FLAGS");
     c.agentCommand = env("SHIM_AGENT_CMD");
     llvm::StringRef(env("SHIM_AGENT_TIMEOUT", "1800"))
         .getAsDouble(c.agentTimeout);
@@ -274,17 +276,29 @@ SHIM_EXPORT int triton_amdgpu_compile(const char *llvmIR, size_t llvmIRSize,
     std::string loadErr;
     Backend *cand = Backend::load(cfg.candidatePath, loadErr);
     llvm::json::Object report{{"candidate_lib", cfg.candidatePath}};
+    // SHIM_CANDIDATE_FLAGS appends comma-separated LLVM options for the
+    // candidate compile only. The candidate library is a separate LLVM copy
+    // with its own cl::opt registry, so the reference compile is unaffected.
+    CodegenOptions candOptions = *options;
+    std::string candFlags = options->flags ? options->flags : "";
+    if (!cfg.candidateFlags.empty()) {
+      candFlags += candFlags.empty() ? "" : ",";
+      candFlags += cfg.candidateFlags;
+      candOptions.flags = candFlags.c_str();
+    }
     std::string candAsm, compileErr;
     bool ok = false;
     if (!cand) {
       report["error"] = loadErr;
-    } else if (!cand->compile(bitcode, options, candAsm, compileErr)) {
+    } else if (!cand->compile(bitcode, &candOptions, candAsm, compileErr)) {
       report["revision"] = cand->revision();
       report["error"] = compileErr;
     } else {
       writeOrWarn(session.file("candidate_lib.s"), candAsm);
       report = validateAssembly(*ref, options, refAsm, candAsm, ok);
       report["candidate_lib"] = cfg.candidatePath;
+      if (!cfg.candidateFlags.empty())
+        report["candidate_flags"] = cfg.candidateFlags;
       report["revision"] = cand->revision();
       report["identical"] = candAsm == refAsm;
     }
@@ -434,6 +448,8 @@ SHIM_EXPORT const char *triton_amdgpu_revision() {
     if (!cfg.candidatePath.empty() && cfg.mode != Mode::Passthrough) {
       Backend *cand = Backend::load(cfg.candidatePath, err);
       rev += "+cand:" + (cand ? cand->revision() : "unavailable");
+      if (!cfg.candidateFlags.empty())
+        rev += "+cflags:" + cfg.candidateFlags;
     }
     if (!cfg.salt.empty())
       rev += "+salt:" + cfg.salt;

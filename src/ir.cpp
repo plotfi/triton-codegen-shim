@@ -2,6 +2,7 @@
 
 #include "llvm/Bitcode/BitcodeWriter.h"
 #include "llvm/IR/CallingConv.h"
+#include "llvm/IR/DebugInfo.h"
 #include "llvm/IR/Function.h"
 #include "llvm/IR/LLVMContext.h"
 #include "llvm/IR/Module.h"
@@ -56,6 +57,20 @@ bool toBitcode(llvm::StringRef module, std::string &bitcode,
     err = "module failed verification:\n" + err;
     return false;
   }
+  llvm::raw_string_ostream os(bitcode);
+  llvm::WriteBitcodeToFile(*parsed, os);
+  return true;
+}
+
+bool canonicalBitcode(llvm::StringRef module, std::string &bitcode,
+                      std::string &err) {
+  llvm::LLVMContext context;
+  auto parsed = parse(module, context, err);
+  if (!parsed)
+    return false;
+  llvm::StripDebugInfo(*parsed);
+  parsed->setSourceFileName("");
+  parsed->setModuleIdentifier("");
   llvm::raw_string_ostream os(bitcode);
   llvm::WriteBitcodeToFile(*parsed, os);
   return true;

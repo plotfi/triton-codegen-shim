@@ -38,6 +38,7 @@ Build the shim against the **same LLVM as the reference backend** (or an older o
 | `SHIM_MODE` | `passthrough` | `passthrough`, `compare`, `candidate`, `agent` (see below) |
 | `SHIM_REFERENCE_LIB` | baked in at build time | Reference `libtriton_amd_codegen.so` |
 | `SHIM_CANDIDATE_LIB` | none | Second backend for `compare` mode (and the fallback in `candidate` mode) |
+| `SHIM_CANDIDATE_FLAGS` | none | Extra comma-separated LLVM options (`name=value`) for the `SHIM_CANDIDATE_LIB` compile only, e.g. `misched-postra-direction=bottomup`; lets you A/B a cl::opt against the same library |
 | `SHIM_RETURN` | `reference` | In `compare` mode, `candidate` returns the candidate library's code if it validates |
 | `SHIM_AGENT_CMD` | none | `claude`, `codex`, or a shell command (runs with cwd = session dir) |
 | `SHIM_AGENT_TIMEOUT` | `1800` | Seconds before an inline agent is killed |

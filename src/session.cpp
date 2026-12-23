@@ -105,7 +105,11 @@ bool openSession(llvm::StringRef bitcode, const CodegenOptions *options,
   llvm::json::Object keyed = optionsToJson(options);
   keyed.erase("dump_ir");
   keyed.erase("enable_timing");
-  std::string keyMaterial = bitcode.str();
+  // Key on the canonicalized module so that moving code around in the Python
+  // source (which only changes debug locations) keeps the same session.
+  std::string keyMaterial, canonErr;
+  if (!ir::canonicalBitcode(bitcode, keyMaterial, canonErr))
+    keyMaterial = bitcode.str();
   keyMaterial.push_back('\0');
   keyMaterial += toJson(llvm::json::Value(std::move(keyed)), false);
   session.key = sha256Hex(keyMaterial).substr(0, 16);
