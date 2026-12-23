@@ -1,0 +1,61 @@
+{
+  "script": "performance_report_dec_23/benches/softmax.py",
+  "baseline": "reference",
+  "runs": {
+    "reference": {
+      "ok": true,
+      "ms": 0.07396099716424942,
+      "dir": "/tmp/shim-reference-743ncawh",
+      "used": {
+        "softmax_kernel-gfx950-ea23968f5942882b": "reference"
+      }
+    },
+    "direct": {
+      "ok": true,
+      "ms": 0.07459999620914459,
+      "dir": "/tmp/shim-direct-r0bl1wqv",
+      "used": {},
+      "correctness": {
+        "ok": true,
+        "outputs": {
+          "y": {
+            "shape": [
+              4096,
+              8192
+            ],
+            "dtype": "torch.float32",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          }
+        }
+      },
+      "speedup": 0.9914343287216301
+    },
+    "candidate_lib": {
+      "ok": true,
+      "ms": 0.07496099919080734,
+      "dir": "/tmp/shim-candidate_lib-wkn5zlqm",
+      "used": {
+        "softmax_kernel-gfx950-ea23968f5942882b": "candidate_lib"
+      },
+      "correctness": {
+        "ok": true,
+        "outputs": {
+          "y": {
+            "shape": [
+              4096,
+              8192
+            ],
+            "dtype": "torch.float32",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          }
+        }
+      },
+      "speedup": 0.9866597025472873
+    }
+  },
+  "ok": true
+}

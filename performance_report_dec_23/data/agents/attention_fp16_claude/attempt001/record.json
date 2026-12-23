@@ -1,0 +1,98 @@
+{
+  "attempt": 1,
+  "agent": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 203.5
+  },
+  "baseline_ms": 0.8683875203132629,
+  "best_ms_before": 0.8683875203132629,
+  "validation": {
+    "assembled": true,
+    "candidate_stats": {
+      "agpr": 0,
+      "instructions": 930,
+      "lds_bytes": 16384,
+      "mix": {
+        "barrier": 7,
+        "branch": 4,
+        "lds": 36,
+        "matrix": 16,
+        "nop": 4,
+        "salu": 105,
+        "smem": 4,
+        "valu": 717,
+        "vmem": 13,
+        "wait": 24
+      },
+      "occupancy": 4,
+      "scratch_bytes": 0,
+      "total_sgpr": 34,
+      "total_vgpr": 128,
+      "vgpr": 128
+    },
+    "compatibility": {
+      "errors": [],
+      "ok": true,
+      "warnings": []
+    },
+    "delta": {
+      "agpr": 0,
+      "instructions": 1,
+      "lds_bytes": 0,
+      "occupancy": 1,
+      "scratch_bytes": 0,
+      "total_sgpr": 0,
+      "total_vgpr": -2,
+      "vgpr": -2
+    },
+    "object_bytes": 12304,
+    "ok": true,
+    "reference_revision": "1cc8189160e9fcadaed98ea3e2bcf93ede335d99-1",
+    "reference_stats": {
+      "agpr": 0,
+      "instructions": 929,
+      "lds_bytes": 16384,
+      "mix": {
+        "barrier": 7,
+        "branch": 4,
+        "lds": 36,
+        "matrix": 16,
+        "nop": 4,
+        "salu": 105,
+        "smem": 4,
+        "valu": 716,
+        "vmem": 13,
+        "wait": 24
+      },
+      "occupancy": 3,
+      "scratch_bytes": 0,
+      "total_sgpr": 34,
+      "total_vgpr": 130,
+      "vgpr": 130
+    },
+    "session": "_attn_fwd-gfx950-bf2de4db84ddcc81",
+    "source": "candidate.s"
+  },
+  "used": "candidate.s",
+  "correctness": {
+    "ok": true,
+    "outputs": {
+      "o": {
+        "shape": [
+          4,
+          32,
+          4096,
+          64
+        ],
+        "dtype": "torch.float32",
+        "max_abs_diff": 0.0,
+        "bit_identical": true,
+        "ok": true
+      }
+    }
+  },
+  "ms": 0.8152864873409271,
+  "status": "accepted",
+  "note": "x1.065 vs reference"
+}

@@ -1,0 +1,160 @@
+{
+  "bench": "benches/attention.py",
+  "trials": 5,
+  "rep": 300,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-attn_fp16_d128-pin"
+      },
+      "trials": 5,
+      "median_ms": 1.7645739912986755,
+      "min_ms": 1.750414490699768,
+      "max_ms": 1.7657339572906494,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_attn_fwd-gfx950-5d4c5d36a1f8f719": "reference",
+        "_attn_fwd-gfx950-8673d0906e1669f8": "reference",
+        "_attn_fwd-gfx950-75adf685e996fded": "reference",
+        "_attn_fwd-gfx950-3f95b5e5714f9881": "reference",
+        "_attn_fwd-gfx950-262e8e02af3eb788": "reference",
+        "_attn_fwd-gfx950-49f17d334b7538d7": "reference",
+        "_attn_fwd-gfx950-bba8fa4c9d712843": "reference",
+        "_attn_fwd-gfx950-8bf6a59c26f3bef7": "reference",
+        "_attn_fwd-gfx950-ea87eab3033f338f": "reference",
+        "_attn_fwd-gfx950-90dcf31873d97930": "reference",
+        "_attn_fwd-gfx950-9d17548be3aacf3d": "reference",
+        "_attn_fwd-gfx950-9da5e9f444b33f2a": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        1.750414490699768,
+        1.7580739855766296,
+        1.7657339572906494,
+        1.7645739912986755,
+        1.7648549675941467
+      ]
+    },
+    "pin_bu": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-attn_fp16_d128-pinbu",
+        "EXTRA_LLVM_FN_ATTRS": "amdgpu-post-ra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 1.790474534034729,
+      "min_ms": 1.7644144892692566,
+      "max_ms": 1.7982544898986816,
+      "speedup_vs_pin": 0.9855342579613863,
+      "separated": false,
+      "used": {
+        "_attn_fwd-gfx950-edaaf8b7cb8d8e89": "reference",
+        "_attn_fwd-gfx950-517a6dd64bb1932b": "reference",
+        "_attn_fwd-gfx950-9523e4854e1f9ed1": "reference",
+        "_attn_fwd-gfx950-e7c08d3c7e4a9a19": "reference",
+        "_attn_fwd-gfx950-783da5ab9b84e2df": "reference",
+        "_attn_fwd-gfx950-6873d4c6f148895c": "reference",
+        "_attn_fwd-gfx950-0a7700cd6deb4d49": "reference",
+        "_attn_fwd-gfx950-e057bacbcb82e1b2": "reference",
+        "_attn_fwd-gfx950-14b9a7e549b53293": "reference",
+        "_attn_fwd-gfx950-6495b5c9ce3e50da": "reference",
+        "_attn_fwd-gfx950-9791aebb363c8c59": "reference",
+        "_attn_fwd-gfx950-2bbb3b1c47407dce": "reference"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        1.7644144892692566,
+        1.7982544898986816,
+        1.7947739362716675,
+        1.7899945378303528,
+        1.790474534034729
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-attn_fp16_d128-tip",
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 1.7810540199279785,
+      "min_ms": 1.777053952217102,
+      "max_ms": 1.7837740182876587,
+      "speedup_vs_pin": 0.9907470360556669,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-5d4c5d36a1f8f719": "candidate_lib",
+        "_attn_fwd-gfx950-8673d0906e1669f8": "candidate_lib",
+        "_attn_fwd-gfx950-75adf685e996fded": "candidate_lib",
+        "_attn_fwd-gfx950-3f95b5e5714f9881": "candidate_lib",
+        "_attn_fwd-gfx950-262e8e02af3eb788": "candidate_lib",
+        "_attn_fwd-gfx950-49f17d334b7538d7": "candidate_lib",
+        "_attn_fwd-gfx950-bba8fa4c9d712843": "candidate_lib",
+        "_attn_fwd-gfx950-8bf6a59c26f3bef7": "candidate_lib",
+        "_attn_fwd-gfx950-ea87eab3033f338f": "candidate_lib",
+        "_attn_fwd-gfx950-90dcf31873d97930": "candidate_lib",
+        "_attn_fwd-gfx950-9d17548be3aacf3d": "candidate_lib",
+        "_attn_fwd-gfx950-9da5e9f444b33f2a": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        1.777053952217102,
+        1.779673993587494,
+        1.7837740182876587,
+        1.7818139791488647,
+        1.7810540199279785
+      ]
+    },
+    "tip_bu": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-attn_fp16_d128-tipbu",
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so",
+        "EXTRA_LLVM_FN_ATTRS": "amdgpu-post-ra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 1.7885344624519348,
+      "min_ms": 1.7606940269470215,
+      "max_ms": 1.789174497127533,
+      "speedup_vs_pin": 0.9866032935589,
+      "separated": false,
+      "used": {
+        "_attn_fwd-gfx950-edaaf8b7cb8d8e89": "candidate_lib",
+        "_attn_fwd-gfx950-517a6dd64bb1932b": "candidate_lib",
+        "_attn_fwd-gfx950-9523e4854e1f9ed1": "candidate_lib",
+        "_attn_fwd-gfx950-e7c08d3c7e4a9a19": "candidate_lib",
+        "_attn_fwd-gfx950-783da5ab9b84e2df": "candidate_lib",
+        "_attn_fwd-gfx950-6873d4c6f148895c": "candidate_lib",
+        "_attn_fwd-gfx950-0a7700cd6deb4d49": "candidate_lib",
+        "_attn_fwd-gfx950-e057bacbcb82e1b2": "candidate_lib",
+        "_attn_fwd-gfx950-14b9a7e549b53293": "candidate_lib",
+        "_attn_fwd-gfx950-6495b5c9ce3e50da": "candidate_lib",
+        "_attn_fwd-gfx950-9791aebb363c8c59": "candidate_lib",
+        "_attn_fwd-gfx950-2bbb3b1c47407dce": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        1.7606940269470215,
+        1.7885344624519348,
+        1.789174497127533,
+        1.7891544699668884,
+        1.788134515285492
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

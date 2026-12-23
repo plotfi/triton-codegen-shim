@@ -1,0 +1,1 @@
+{"runs": 50, "mismatching_runs": 0, "first_bad": null, "used": {"_attn_fwd-gfx950-bf2de4db84ddcc81": "candidate.s"}, "bench": "performance_report_dec_23/benches/attention.py", "workdir": "/home/plotfi/TRITON_AMD/shim-work/dec23-agents2"}

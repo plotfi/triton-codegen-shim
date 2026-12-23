@@ -1,0 +1,8 @@
+{"event":"compile","kernel":"softmax_kernel","mode":"passthrough","pid":2392528,"processor":"gfx950","session":"softmax_kernel-gfx950-ef20f4e414c05054","ts":1798058924.850867,"used":"reference"}
+{"event":"compile","kernel":"softmax_kernel","mode":"passthrough","pid":2392528,"processor":"gfx950","session":"softmax_kernel-gfx950-c7baafd1f88b8db5","ts":1798058925.4316218,"used":"reference"}
+{"event":"compile","kernel":"softmax_kernel","mode":"passthrough","pid":2392528,"processor":"gfx950","session":"softmax_kernel-gfx950-6dae9e28400aaec3","ts":1798058925.9418941,"used":"reference"}
+{"event":"compile","kernel":"softmax_kernel","mode":"passthrough","pid":2392528,"processor":"gfx950","session":"softmax_kernel-gfx950-7c5bf34d22d7cc1a","ts":1798058926.7020533,"used":"reference"}
+{"event":"compile","kernel":"softmax_kernel","mode":"passthrough","pid":2392528,"processor":"gfx950","session":"softmax_kernel-gfx950-47108e6e115aede7","ts":1798058928.2314286,"used":"reference"}
+{"event":"compile","kernel":"softmax_kernel","mode":"passthrough","pid":2392528,"processor":"gfx950","session":"softmax_kernel-gfx950-e1ff04d241e3e417","ts":1798058931.1516924,"used":"reference"}
+{"event":"compile","kernel":"softmax_kernel","mode":"passthrough","pid":2392528,"processor":"gfx950","session":"softmax_kernel-gfx950-9bba00adb703b2ee","ts":1798058937.1512108,"used":"reference"}
+{"event":"compile","kernel":"softmax_kernel","mode":"passthrough","pid":2392528,"processor":"gfx950","session":"softmax_kernel-gfx950-6ffe03a5a9a5b398","ts":1798058948.8091083,"used":"reference"}

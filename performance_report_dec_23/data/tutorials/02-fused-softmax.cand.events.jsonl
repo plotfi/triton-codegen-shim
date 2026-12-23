@@ -1,0 +1,8 @@
+{"event":"compile","kernel":"softmax_kernel","mode":"compare","pid":2423152,"processor":"gfx950","session":"softmax_kernel-gfx950-ef20f4e414c05054","ts":1798058966.1575124,"used":"candidate_lib"}
+{"event":"compile","kernel":"softmax_kernel","mode":"compare","pid":2423152,"processor":"gfx950","session":"softmax_kernel-gfx950-c7baafd1f88b8db5","ts":1798058966.7057519,"used":"candidate_lib"}
+{"event":"compile","kernel":"softmax_kernel","mode":"compare","pid":2423152,"processor":"gfx950","session":"softmax_kernel-gfx950-6dae9e28400aaec3","ts":1798058967.1210752,"used":"candidate_lib"}
+{"event":"compile","kernel":"softmax_kernel","mode":"compare","pid":2423152,"processor":"gfx950","session":"softmax_kernel-gfx950-7c5bf34d22d7cc1a","ts":1798058967.8861461,"used":"candidate_lib"}
+{"event":"compile","kernel":"softmax_kernel","mode":"compare","pid":2423152,"processor":"gfx950","session":"softmax_kernel-gfx950-47108e6e115aede7","ts":1798058969.4066713,"used":"candidate_lib"}
+{"event":"compile","kernel":"softmax_kernel","mode":"compare","pid":2423152,"processor":"gfx950","session":"softmax_kernel-gfx950-e1ff04d241e3e417","ts":1798058972.3100514,"used":"candidate_lib"}
+{"event":"compile","kernel":"softmax_kernel","mode":"compare","pid":2423152,"processor":"gfx950","session":"softmax_kernel-gfx950-9bba00adb703b2ee","ts":1798058978.3014374,"used":"candidate_lib"}
+{"event":"compile","kernel":"softmax_kernel","mode":"compare","pid":2423152,"processor":"gfx950","session":"softmax_kernel-gfx950-6ffe03a5a9a5b398","ts":1798058989.9940119,"used":"candidate_lib"}

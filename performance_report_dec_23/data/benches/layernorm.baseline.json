@@ -1,0 +1,97 @@
+{
+  "script": "performance_report_dec_23/benches/layernorm.py",
+  "baseline": "reference",
+  "runs": {
+    "reference": {
+      "ok": true,
+      "ms": 0.04088100045919418,
+      "dir": "/tmp/shim-reference-hkflkvac",
+      "used": {
+        "_layer_norm_fwd_fused-gfx950-9298b8e680505371": "reference"
+      }
+    },
+    "direct": {
+      "ok": true,
+      "ms": 0.04060100018978119,
+      "dir": "/tmp/shim-direct-47odse65",
+      "used": {},
+      "correctness": {
+        "ok": true,
+        "outputs": {
+          "mean": {
+            "shape": [
+              4096
+            ],
+            "dtype": "torch.float32",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          },
+          "rstd": {
+            "shape": [
+              4096
+            ],
+            "dtype": "torch.float32",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          },
+          "y": {
+            "shape": [
+              4096,
+              8192
+            ],
+            "dtype": "torch.float16",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          }
+        }
+      },
+      "speedup": 1.0068963884659046
+    },
+    "candidate_lib": {
+      "ok": true,
+      "ms": 0.04108000174164772,
+      "dir": "/tmp/shim-candidate_lib-el7679mt",
+      "used": {
+        "_layer_norm_fwd_fused-gfx950-9298b8e680505371": "candidate_lib"
+      },
+      "correctness": {
+        "ok": true,
+        "outputs": {
+          "mean": {
+            "shape": [
+              4096
+            ],
+            "dtype": "torch.float32",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          },
+          "rstd": {
+            "shape": [
+              4096
+            ],
+            "dtype": "torch.float32",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          },
+          "y": {
+            "shape": [
+              4096,
+              8192
+            ],
+            "dtype": "torch.float16",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          }
+        }
+      },
+      "speedup": 0.9951557625604532
+    }
+  },
+  "ok": true
+}

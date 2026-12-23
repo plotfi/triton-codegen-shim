@@ -1,0 +1,61 @@
+{
+  "script": "performance_report_dec_23/benches/matmul.py",
+  "baseline": "reference",
+  "runs": {
+    "reference": {
+      "ok": true,
+      "ms": 0.13232100009918213,
+      "dir": "/tmp/shim-reference-u9gm97mn",
+      "used": {
+        "matmul_kernel-gfx950-5bd25e5160ca1e1c": "reference"
+      }
+    },
+    "direct": {
+      "ok": true,
+      "ms": 0.13280099630355835,
+      "dir": "/tmp/shim-direct-g2p0y3dy",
+      "used": {},
+      "correctness": {
+        "ok": true,
+        "outputs": {
+          "c": {
+            "shape": [
+              4096,
+              4096
+            ],
+            "dtype": "torch.float16",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          }
+        }
+      },
+      "speedup": 0.996385597866457
+    },
+    "candidate_lib": {
+      "ok": true,
+      "ms": 0.13248099386692047,
+      "dir": "/tmp/shim-candidate_lib-v2rzv65g",
+      "used": {
+        "matmul_kernel-gfx950-5bd25e5160ca1e1c": "candidate_lib"
+      },
+      "correctness": {
+        "ok": true,
+        "outputs": {
+          "c": {
+            "shape": [
+              4096,
+              4096
+            ],
+            "dtype": "torch.float16",
+            "max_abs_diff": 0.0,
+            "bit_identical": true,
+            "ok": true
+          }
+        }
+      },
+      "speedup": 0.9987923266344223
+    }
+  },
+  "ok": true
+}

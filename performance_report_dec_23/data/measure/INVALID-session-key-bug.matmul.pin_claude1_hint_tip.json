@@ -1,0 +1,114 @@
+{
+  "bench": "/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/benches/matmul.py",
+  "trials": 7,
+  "rep": 500,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 7,
+      "median_ms": 0.13700099289417267,
+      "min_ms": 0.1364009976387024,
+      "max_ms": 0.13764099776744843,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "matmul_kernel-gfx950-4b8905dcd7399b0b": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.1364009976387024,
+        0.13700099289417267,
+        0.1364009976387024,
+        0.13704100251197815,
+        0.1368809938430786,
+        0.13700099289417267,
+        0.13764099776744843
+      ]
+    },
+    "claude1": {
+      "variant": "candidate",
+      "env": {},
+      "trials": 7,
+      "median_ms": 0.13680100440979004,
+      "min_ms": 0.13624100387096405,
+      "max_ms": 0.13720199465751648,
+      "speedup_vs_pin": 1.0014618933921242,
+      "separated": false,
+      "used": {
+        "matmul_kernel-gfx950-4b8905dcd7399b0b": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.1364009976387024,
+        0.13624100387096405,
+        0.13656100630760193,
+        0.13712100684642792,
+        0.13680100440979004,
+        0.13680100440979004,
+        0.13720199465751648
+      ]
+    },
+    "hint": {
+      "variant": "reference",
+      "env": {
+        "MATMUL_SCHEDULE_HINT": "mfma-schedule"
+      },
+      "trials": 7,
+      "median_ms": 0.1366409957408905,
+      "min_ms": 0.13624100387096405,
+      "max_ms": 0.1371610015630722,
+      "speedup_vs_pin": 1.0026346203884873,
+      "separated": false,
+      "used": {
+        "matmul_kernel-gfx950-4b8905dcd7399b0b": "reference"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.13624100387096405,
+        0.13672100007534027,
+        0.13632099330425262,
+        0.1371610015630722,
+        0.13652099668979645,
+        0.13680100440979004,
+        0.1366409957408905
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {},
+      "trials": 7,
+      "median_ms": 0.1369210034608841,
+      "min_ms": 0.13656100630760193,
+      "max_ms": 0.13792100548744202,
+      "speedup_vs_pin": 1.0005842013370245,
+      "separated": false,
+      "used": {
+        "matmul_kernel-gfx950-4b8905dcd7399b0b": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.13724100589752197,
+        0.13656100630760193,
+        0.13672100007534027,
+        0.1369210034608841,
+        0.13740099966526031,
+        0.13792100548744202,
+        0.1366409957408905
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

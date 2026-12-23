@@ -1,0 +1,3 @@
+{"event":"compile","kernel":"_dropout","mode":"compare","pid":2861517,"processor":"gfx950","session":"_dropout-gfx950-2596c928667c986e","ts":1798059508.7556498,"used":"candidate_lib"}
+{"event":"compile","kernel":"_seeded_dropout","mode":"compare","pid":2861517,"processor":"gfx950","session":"_seeded_dropout-gfx950-1a52cb7034968d27","ts":1798059508.8731704,"used":"candidate_lib"}
+{"event":"compile","kernel":"_seeded_dropout","mode":"compare","pid":2861517,"processor":"gfx950","session":"_seeded_dropout-gfx950-1a52cb7034968d27","ts":1798059508.9968259,"used":"candidate_lib"}

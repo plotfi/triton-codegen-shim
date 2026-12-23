@@ -1,0 +1,100 @@
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 241 revisions left to test after this (roughly 8 steps)
+[d6905d34813fb2f3407ae4868ad5c7053e782cff] RegisterCoalescer: Only shrink subranges in ShrinkMask after a join (#243348)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 120 revisions left to test after this (roughly 7 steps)
+[a308eb6a8bd637934cd3356aef16e48adcd2a3a5] [GlobalISel][SelectionDAG] Use a wider multiply for udiv/urem by constants needing an extra magic bit (#240810)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 60 revisions left to test after this (roughly 6 steps)
+[fa21ccb4838c47bd43091c60aa1d968142c5ef77] [AMDGPU] Fix more MSVC signed/unsigned and shift warnings (#241461)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 29 revisions left to test after this (roughly 5 steps)
+[95f23a1ae335e929987a99521ab7e3e08da54ba4] AMDGPU: Use LastSubtargetCache in getSubtargetImpl (#242560)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 14 revisions left to test after this (roughly 4 steps)
+[1e69c7f889d3b313a1a32265123e8bccda3f0814] [TTI] Add basic costs for llvm.{sshl,ushl}.sat (#241304)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 7 revisions left to test after this (roughly 3 steps)
+[5c101348eb1c8f680d4e07a5cfb6f9148904c08d] [AMDGPU] Add missing EXTLOAD/TRUNCSTORE legalization for v{5,6,7}f16 (#243383)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 3 revisions left to test after this (roughly 2 steps)
+[77155f51b39fd81c73b61cbc8b88a2a2f17a2b83] [Aarch64] lower `VECTOR_SHUFFLE_VAR` to NEON `TBL` (#240480)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 1 revision left to test after this (roughly 1 step)
+[7730245b648b1fd73653415ee161f73d0c69cf7d] [CodeGenPrepare][AMDGPU] Fold urem by constant of loop increment (#242110)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[523b615940fa85934f7339bddea93fb766331d9d] [AMDGPU] Only copy SGPR inputs of vector PHIs in SIFixSGPRCopies (#226213)
+running '/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/scripts/bisect_step.sh'
+523b615940fa85934f7339bddea93fb766331d9d is the first bad commit
+commit 523b615940fa85934f7339bddea93fb766331d9d
+Author: Pablo Reble <pablo.reble@amd.com>
+Date:   Wed Nov 18 08:58:33 2026 -0600
+
+    [AMDGPU] Only copy SGPR inputs of vector PHIs in SIFixSGPRCopies (#226213)
+    
+    Since #169038, `processPHINode` legalizes every vector PHI. With AV
+    classes as the default (#166482, #166483), this adds a `COPY ...,
+    implicit $exec` for inputs that differ from the PHI only in AV-ness.
+    
+    Remove the PHI path from `legalizeOperands`. `processPHINode` now copies
+    only the SGPR inputs of vector PHIs, at the end of the incoming block
+    (#168761, i1 lane masks). Other mismatched inputs, including VGPR/AGPR
+    mixes and subregisters, are left to PHI elimination. Propagating the
+    AGPR class back to operand PHIs now only applies to SGPR PHIs.
+    
+    This reduces register pressure and spilling in kernels with many
+    divergent loop PHIs. Because the other copies now come from PHI
+    elimination, register allocation can change in other kernels too, in
+    either direction.
+    
+    Co-authored-by: Matt Arsenault <arsenm2@gmail.com>
+    Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+
+ llvm/lib/Target/AMDGPU/SIFixSGPRCopies.cpp         |    28 +-
+ llvm/lib/Target/AMDGPU/SIInstrInfo.cpp             |    23 -
+ .../test/CodeGen/AMDGPU/a-v-flat-atomic-cmpxchg.ll |    13 +-
+ llvm/test/CodeGen/AMDGPU/a-v-flat-atomicrmw.ll     |   654 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.1024bit.ll | 30172 ++++++++++---------
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.128bit.ll  |   671 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.160bit.ll  |   102 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.192bit.ll  |    88 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.224bit.ll  |   144 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.256bit.ll  |  1342 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.288bit.ll  |   234 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.320bit.ll  |  2383 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.32bit.ll   |    52 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.352bit.ll  |   260 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.384bit.ll  |   466 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.448bit.ll  |   576 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.48bit.ll   |    10 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.512bit.ll  |  7043 +++--
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.576bit.ll  |  4248 +--
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.640bit.ll  |  4773 ++-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.64bit.ll   |   246 +-
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.704bit.ll  |  5432 ++--
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.768bit.ll  |  5649 ++--
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.832bit.ll  |  6707 +++--
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.896bit.ll  |  7145 ++---
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.960bit.ll  |  8466 +++---
+ llvm/test/CodeGen/AMDGPU/amdgcn.bitcast.96bit.ll   |   326 +-
+ llvm/test/CodeGen/AMDGPU/asyncmark-gfx12plus.ll    |    14 +-
+ llvm/test/CodeGen/AMDGPU/atomicrmw-expand.ll       |    30 +-
+ .../CodeGen/AMDGPU/av-split-dead-valno-crash.ll    |    28 +-
+ .../AMDGPU/branch-folding-implicit-def-subreg.ll   |   220 +-
+ .../dagcomb-extract-vec-elt-different-sizes.ll     |    36 +-
+ .../CodeGen/AMDGPU/fix-sgpr-copies-f16-true16.mir  |     4 +-
+ llvm/test/CodeGen/AMDGPU/mfma-loop.ll              |     9 +-
+ .../CodeGen/AMDGPU/move-load-addr-to-valu-flat.mir |    20 +-
+ .../test/CodeGen/AMDGPU/move-load-addr-to-valu.mir |    26 +-
+ .../AMDGPU/phi-constant-operand-regclass.ll        |    22 +-
+ .../AMDGPU/rewrite-mfma-form-spill-cost-reset.ll   |   888 +-
+ .../AMDGPU/rewrite-mfma-single-exit-copy.ll        |   786 +-
+ .../AMDGPU/rewrite-vgpr-mfma-to-agpr-phi.ll        |     1 -
+ .../rewrite-vgpr-mfma-to-agpr-reserved-wwm-vgpr.ll |    34 +-
+ .../AMDGPU/si-fix-sgpr-copies-av-constrain.mir     |   523 +
+ .../CodeGen/AMDGPU/swp-amdgpu-pipeline-minimal.ll  |    14 +-
+ llvm/test/CodeGen/AMDGPU/vgpr-liverange-ir.ll      |     2 +-
+ .../vgpr-spill-emergency-stack-slot-compute.ll     |     8 +-
+ 45 files changed, 45317 insertions(+), 44601 deletions(-)
+bisect found first bad commit

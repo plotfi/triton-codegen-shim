@@ -1,0 +1,136 @@
+{
+  "bench": "benches/attention.py",
+  "trials": 5,
+  "rep": 300,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 5,
+      "median_ms": 0.6283445060253143,
+      "min_ms": 0.6270049810409546,
+      "max_ms": 0.6296060085296631,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.6283445060253143,
+        0.6270049810409546,
+        0.6282449960708618,
+        0.6296060085296631,
+        0.6294449865818024
+      ]
+    },
+    "parent": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/shim-work/plugins/parent-523b6159-good.so"
+      },
+      "trials": 5,
+      "median_ms": 0.6292650103569031,
+      "min_ms": 0.6249650120735168,
+      "max_ms": 0.6295250058174133,
+      "speedup_vs_pin": 0.9985371754087095,
+      "separated": false,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6249650120735168,
+        0.6292650103569031,
+        0.6268460154533386,
+        0.6295250058174133,
+        0.6293655037879944
+      ]
+    },
+    "bad": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/shim-work/plugins/bisect-523b6159-bad.so"
+      },
+      "trials": 5,
+      "median_ms": 0.6458460092544556,
+      "min_ms": 0.6449649930000305,
+      "max_ms": 0.6522849798202515,
+      "speedup_vs_pin": 0.9729014300957833,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6522849798202515,
+        0.6471260190010071,
+        0.6449649930000305,
+        0.6456850171089172,
+        0.6458460092544556
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.647845983505249,
+      "min_ms": 0.6433650255203247,
+      "max_ms": 0.648285984992981,
+      "speedup_vs_pin": 0.9698979727026791,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6433650255203247,
+        0.6434855163097382,
+        0.647845983505249,
+        0.6479255259037018,
+        0.648285984992981
+      ]
+    },
+    "tip_revert": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/shim-work/plugins/tip-revert-523b6159.so"
+      },
+      "trials": 5,
+      "median_ms": 0.6288454830646515,
+      "min_ms": 0.6269454956054688,
+      "max_ms": 0.6304849982261658,
+      "speedup_vs_pin": 0.9992033384148747,
+      "separated": false,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6301849782466888,
+        0.6269454956054688,
+        0.6304849982261658,
+        0.6288454830646515,
+        0.6279659867286682
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

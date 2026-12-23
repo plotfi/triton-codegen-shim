@@ -1,0 +1,60 @@
+{
+  "bench": "/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/benches/softmax.py",
+  "trials": 7,
+  "rep": 500,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 7,
+      "median_ms": 0.015440000221133232,
+      "min_ms": 0.015279999934136868,
+      "max_ms": 0.015479999594390392,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "softmax_kernel-gfx950-10638284854ba269": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.015279999934136868,
+        0.015320000238716602,
+        0.015440000221133232,
+        0.015399999916553497,
+        0.015440000221133232,
+        0.015479999594390392,
+        0.015479999594390392
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {},
+      "trials": 7,
+      "median_ms": 0.014919999986886978,
+      "min_ms": 0.014440000057220459,
+      "max_ms": 0.014921000227332115,
+      "speedup_vs_pin": 1.0348525626476728,
+      "separated": true,
+      "used": {
+        "softmax_kernel-gfx950-10638284854ba269": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.014919999986886978,
+        0.014840000309050083,
+        0.014840000309050083,
+        0.014919999986886978,
+        0.014919999986886978,
+        0.014440000057220459,
+        0.014921000227332115
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": "1024",
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

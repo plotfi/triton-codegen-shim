@@ -1,0 +1,1 @@
+{"runs": 50, "mismatching_runs": 0, "first_bad": null, "used": {"_layer_norm_fwd_fused-gfx950-fd4a60e38504b7b8": "candidate.s"}, "bench": "performance_report_dec_23/benches/layernorm.py", "workdir": "/home/plotfi/TRITON_AMD/shim-work/dec23-agents2"}

@@ -1,0 +1,116 @@
+{
+  "bench": "benches/matmul.py",
+  "trials": 5,
+  "rep": 300,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-matmul-pin"
+      },
+      "trials": 5,
+      "median_ms": 0.13463999330997467,
+      "min_ms": 0.13436099886894226,
+      "max_ms": 0.1350409984588623,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "matmul_kernel-gfx950-998e2dfd651cf849": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.13436099886894226,
+        0.13463999330997467,
+        0.1350409984588623,
+        0.1348010003566742,
+        0.1345209926366806
+      ]
+    },
+    "pin_bu": {
+      "variant": "reference",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-matmul-pinbu",
+        "EXTRA_LLVM_FN_ATTRS": "amdgpu-post-ra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 0.13844099640846252,
+      "min_ms": 0.13840100169181824,
+      "max_ms": 0.1390009969472885,
+      "speedup_vs_pin": 0.9725442376384434,
+      "separated": true,
+      "used": {
+        "matmul_kernel-gfx950-e35f3580bb54d364": "reference"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.1386210024356842,
+        0.13840100169181824,
+        0.1390009969472885,
+        0.13840100169181824,
+        0.13844099640846252
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-matmul-tip",
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.13496100157499313,
+      "min_ms": 0.13456100225448608,
+      "max_ms": 0.13564099371433258,
+      "speedup_vs_pin": 0.9976214738978497,
+      "separated": false,
+      "used": {
+        "matmul_kernel-gfx950-998e2dfd651cf849": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.13496100157499313,
+        0.13564099371433258,
+        0.13516099750995636,
+        0.1348010003566742,
+        0.13456100225448608
+      ]
+    },
+    "tip_bu": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-pb-matmul-tipbu",
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so",
+        "EXTRA_LLVM_FN_ATTRS": "amdgpu-post-ra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 0.13840100169181824,
+      "min_ms": 0.13816100358963013,
+      "max_ms": 0.1387609988451004,
+      "speedup_vs_pin": 0.9728252806275325,
+      "separated": true,
+      "used": {
+        "matmul_kernel-gfx950-e35f3580bb54d364": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.13830050081014633,
+        0.13840100169181824,
+        0.1385210007429123,
+        0.13816100358963013,
+        0.1387609988451004
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

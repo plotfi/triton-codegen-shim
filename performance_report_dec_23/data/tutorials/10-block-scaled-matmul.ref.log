@@ -1,0 +1,21 @@
+✅ (pass mxfp4, mfma_nonk_dim 16)
+✅ (pass mxfp4, mfma_nonk_dim 32)
+Problem Shape = 8192x8192x512
+Done benchmarking
+Problem Shape = 8192x8192x512
+Done benchmarking
+Traceback (most recent call last):
+  File "/home/plotfi/TRITON_AMD/triton/python/tutorials/10-block-scaled-matmul.py", line 770, in <module>
+    show_profile("block_scaled_matmul")
+  File "/home/plotfi/TRITON_AMD/triton/python/tutorials/10-block-scaled-matmul.py", line 519, in show_profile
+    tree, metrics = proton_viewer.parse(metric_names, file_name)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/plotfi/TRITON_AMD/triton/python/triton/profiler/viewer.py", line 271, in parse
+    metrics = derive_metrics(gf, metrics, inclusive_metrics, exclusive_metrics, device_info)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/plotfi/TRITON_AMD/triton/python/triton/profiler/viewer.py", line 155, in derive_metrics
+    matched_metric_name = match_available_metrics(metric_name, inclusive_metrics, exclusive_metrics)[0]
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/plotfi/TRITON_AMD/triton/python/triton/profiler/viewer.py", line 31, in match_available_metrics
+    raise RuntimeError(f"Metric {metric} is not found. Use the --list flag to list available metrics")
+RuntimeError: Metric flops is not found. Use the --list flag to list available metrics

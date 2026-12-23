@@ -1,0 +1,54 @@
+{
+  "bench": "/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/benches/attention.py",
+  "trials": 3,
+  "rep": 200,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 3,
+      "median_ms": 0.6102060079574585,
+      "min_ms": 0.6096859872341156,
+      "max_ms": 0.6119450032711029,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.6119450032711029,
+        0.6102060079574585,
+        0.6096859872341156
+      ]
+    },
+    "cand": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-base293/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 3,
+      "median_ms": 0.6082045137882233,
+      "min_ms": 0.6072259843349457,
+      "max_ms": 0.6090859770774841,
+      "speedup_vs_pin": 1.0032908242603609,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6082045137882233,
+        0.6090859770774841,
+        0.6072259843349457
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "bench": "triton-codegen-shim/performance_report_dec_23/benches/softmax.py",
+  "session": "softmax_kernel-gfx950-ea23968f5942882b",
+  "transforms": [
+    "arcp-div"
+  ],
+  "validation_ok": true,
+  "delta": {
+    "agpr": 0,
+    "instructions": -327,
+    "lds_bytes": 0,
+    "occupancy": -1,
+    "scratch_bytes": 0,
+    "total_sgpr": 31,
+    "total_vgpr": 19,
+    "vgpr": 19
+  },
+  "candidate_stats": {
+    "agpr": 0,
+    "instructions": 676,
+    "lds_bytes": 32,
+    "mix": {
+      "barrier": 7,
+      "branch": 4,
+      "lds": 8,
+      "nop": 30,
+      "salu": 81,
+      "smem": 4,
+      "valu": 510,
+      "vmem": 16,
+      "wait": 16
+    },
+    "occupancy": 7,
+    "scratch_bytes": 0,
+    "total_sgpr": 66,
+    "total_vgpr": 71,
+    "vgpr": 71
+  },
+  "ref_ms": 0.07236099988222122,
+  "cand_ms": 0.07000000029802322,
+  "used": "candidate.ll",
+  "ref_ok": true,
+  "cand_ok": true,
+  "cand_error": null,
+  "bit_identical": false,
+  "max_abs_diff": 9.313225746154785e-10,
+  "speedup": 1.0337285653449444
+}

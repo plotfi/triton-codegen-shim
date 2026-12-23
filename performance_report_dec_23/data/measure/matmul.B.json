@@ -1,0 +1,146 @@
+{
+  "bench": "/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/benches/matmul.py",
+  "trials": 7,
+  "rep": 500,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 7,
+      "median_ms": 0.13668100535869598,
+      "min_ms": 0.13604100048542023,
+      "max_ms": 0.13736100494861603,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "matmul_kernel-gfx950-998e2dfd651cf849": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.13652099668979645,
+        0.13736100494861603,
+        0.13604100048542023,
+        0.13708099722862244,
+        0.13668100535869598,
+        0.13728100061416626,
+        0.1364014968276024
+      ]
+    },
+    "claude1": {
+      "variant": "candidate",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-plant-claude1"
+      },
+      "trials": 7,
+      "median_ms": 0.13332100212574005,
+      "min_ms": 0.13284100592136383,
+      "max_ms": 0.13388100266456604,
+      "speedup_vs_pin": 1.0252023550632103,
+      "separated": true,
+      "used": {
+        "matmul_kernel-gfx950-998e2dfd651cf849": "candidate.s"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.13332100212574005,
+        0.13332100212574005,
+        0.13300099968910217,
+        0.13284100592136383,
+        0.1334419995546341,
+        0.13388100266456604,
+        0.13356149941682816
+      ]
+    },
+    "claude2": {
+      "variant": "candidate",
+      "env": {
+        "SHIM_WORKDIR": "/home/plotfi/TRITON_AMD/shim-work/dec23-plant-claude2"
+      },
+      "trials": 7,
+      "median_ms": 0.12768100202083588,
+      "min_ms": 0.1273210048675537,
+      "max_ms": 0.12808099389076233,
+      "speedup_vs_pin": 1.0704881947620635,
+      "separated": true,
+      "used": {
+        "matmul_kernel-gfx950-998e2dfd651cf849": "candidate.s"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.12796099483966827,
+        0.12768100202083588,
+        0.12740099430084229,
+        0.1273210048675537,
+        0.12808099389076233,
+        0.12804099917411804,
+        0.12756100296974182
+      ]
+    },
+    "hint": {
+      "variant": "reference",
+      "env": {
+        "MATMUL_SCHEDULE_HINT": "mfma-schedule"
+      },
+      "trials": 7,
+      "median_ms": 0.13712100684642792,
+      "min_ms": 0.1366409957408905,
+      "max_ms": 0.13732199370861053,
+      "speedup_vs_pin": 0.9967911445674789,
+      "separated": false,
+      "used": {
+        "matmul_kernel-gfx950-998e2dfd651cf849": "reference"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.13712100684642792,
+        0.1366409957408905,
+        0.13712100684642792,
+        0.13672100007534027,
+        0.13680100440979004,
+        0.1372009962797165,
+        0.13732199370861053
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 7,
+      "median_ms": 0.13676149398088455,
+      "min_ms": 0.13596099615097046,
+      "max_ms": 0.13736100494861603,
+      "speedup_vs_pin": 0.9994114672204457,
+      "separated": false,
+      "used": {
+        "matmul_kernel-gfx950-998e2dfd651cf849": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.13596099615097046,
+        0.13600100576877594,
+        0.13736100494861603,
+        0.1371610015630722,
+        0.13660100102424622,
+        0.13676149398088455,
+        0.13704100251197815
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

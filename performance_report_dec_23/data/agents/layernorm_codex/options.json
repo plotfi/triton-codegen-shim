@@ -1,0 +1,16 @@
+{
+  "abi": "",
+  "abi_version": 2,
+  "canonicalize_gep": false,
+  "disable_optimization": false,
+  "disabled_passes": "",
+  "dump_ir": false,
+  "emit_object": false,
+  "enable_fp_fusion": false,
+  "enable_misched": false,
+  "enable_timing": false,
+  "features": "",
+  "flags": "instcombine-simplify-vector-elts-depth=32",
+  "processor": "gfx950",
+  "triple": "amdgpu9.50-amd-amdhsa"
+}

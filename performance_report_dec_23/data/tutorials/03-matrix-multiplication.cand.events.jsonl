@@ -1,0 +1,16 @@
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-4bff2ae105beb1bf","ts":1798059090.1989729,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-da6238f1f1bdec96","ts":1798059090.4244127,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-99f11532add688f8","ts":1798059090.6655674,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-54857b89e86d78d7","ts":1798059090.913677,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-0a45d3705d9291f5","ts":1798059091.1775203,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-e62a22ad901d738f","ts":1798059091.4665434,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-3901ce6f493bfe09","ts":1798059091.7770936,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-3e7ad3eff3a8d665","ts":1798059092.1752234,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-0b5304f59ae8a3a8","ts":1798059093.4185736,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-1ede67c163162fa2","ts":1798059093.6536126,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-56f138ffbe256cf9","ts":1798059093.8739188,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-3041d1a346ef4325","ts":1798059094.1229558,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-f37ed3526d7996e7","ts":1798059094.3832185,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-7e71e7c49f126612","ts":1798059094.6611547,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-003979c7f0106eaf","ts":1798059095.0510468,"used":"candidate_lib"}
+{"event":"compile","kernel":"matmul_kernel","mode":"compare","pid":2530489,"processor":"gfx950","session":"matmul_kernel-gfx950-ac1febee255933bd","ts":1798059095.43625,"used":"candidate_lib"}

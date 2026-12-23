@@ -1,0 +1,79 @@
+{
+  "attempt": 3,
+  "agent": {
+    "exit_code": 0,
+    "timed_out": false,
+    "seconds": 230.2
+  },
+  "baseline_ms": 0.1322610005736351,
+  "best_ms_before": 0.12810099869966507,
+  "validation": {
+    "assembled": true,
+    "candidate_stats": {
+      "agpr": 0,
+      "instructions": 1200,
+      "lds_bytes": 135104,
+      "mix": {
+        "barrier": 3,
+        "branch": 6,
+        "lds": 80,
+        "matrix": 152,
+        "salu": 207,
+        "smem": 3,
+        "valu": 647,
+        "vmem": 56,
+        "wait": 46
+      },
+      "occupancy": 2,
+      "scratch_bytes": 0,
+      "total_sgpr": 40,
+      "total_vgpr": 254,
+      "vgpr": 254
+    },
+    "compatibility": {
+      "errors": [],
+      "ok": true,
+      "warnings": []
+    },
+    "delta": {
+      "agpr": 0,
+      "instructions": 124,
+      "lds_bytes": 0,
+      "occupancy": 0,
+      "scratch_bytes": 0,
+      "total_sgpr": 0,
+      "total_vgpr": 24,
+      "vgpr": 24
+    },
+    "object_bytes": 13232,
+    "ok": true,
+    "reference_revision": "1cc8189160e9fcadaed98ea3e2bcf93ede335d99-1",
+    "reference_stats": {
+      "agpr": 0,
+      "instructions": 1076,
+      "lds_bytes": 135104,
+      "mix": {
+        "barrier": 2,
+        "branch": 5,
+        "lds": 64,
+        "matrix": 128,
+        "nop": 1,
+        "salu": 180,
+        "smem": 3,
+        "valu": 616,
+        "vmem": 48,
+        "wait": 29
+      },
+      "occupancy": 2,
+      "scratch_bytes": 0,
+      "total_sgpr": 40,
+      "total_vgpr": 230,
+      "vgpr": 230
+    },
+    "session": "matmul_kernel-gfx950-5bd25e5160ca1e1c",
+    "source": "candidate.s"
+  },
+  "used": null,
+  "status": "not-used",
+  "note": "shim used None"
+}

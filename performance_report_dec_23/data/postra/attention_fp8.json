@@ -1,0 +1,112 @@
+{
+  "bench": "benches/attention.py",
+  "trials": 5,
+  "rep": 300,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 5,
+      "median_ms": 0.6313250064849854,
+      "min_ms": 0.6266049742698669,
+      "max_ms": 0.6323649883270264,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.6313250064849854,
+        0.6323449909687042,
+        0.6323649883270264,
+        0.6286249756813049,
+        0.6266049742698669
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 5,
+      "median_ms": 0.6482450067996979,
+      "min_ms": 0.6458854973316193,
+      "max_ms": 0.6498450040817261,
+      "speedup_vs_pin": 0.9738987572025516,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6482450067996979,
+        0.6498450040817261,
+        0.6458854973316193,
+        0.6488454937934875,
+        0.6461250185966492
+      ]
+    },
+    "tip_bottomup": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so",
+        "SHIM_CANDIDATE_FLAGS": "misched-postra-direction=bottomup"
+      },
+      "trials": 5,
+      "median_ms": 0.6448250114917755,
+      "min_ms": 0.6436049938201904,
+      "max_ms": 0.6460449695587158,
+      "speedup_vs_pin": 0.9790640797639681,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6448250114917755,
+        0.6460449695587158,
+        0.6441249847412109,
+        0.6436049938201904,
+        0.6457250118255615
+      ]
+    },
+    "tip_nopostra": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so",
+        "SHIM_CANDIDATE_FLAGS": "enable-post-misched=false"
+      },
+      "trials": 5,
+      "median_ms": 0.6455249786376953,
+      "min_ms": 0.6448850035667419,
+      "max_ms": 0.6480650007724762,
+      "speedup_vs_pin": 0.9780024435573704,
+      "separated": true,
+      "used": {
+        "_attn_fwd-gfx950-913b4b3d07d088ac": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.6480650007724762,
+        0.645484983921051,
+        0.6448850035667419,
+        0.6469249725341797,
+        0.6455249786376953
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": null,
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

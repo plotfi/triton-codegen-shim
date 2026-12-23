@@ -1,0 +1,56 @@
+fused-attention-batch4-head32-d64-fwd-causal=True-warp_specialize=False:
+     N_CTX  Triton [FP16] (TFLOPS)  Triton [FP8] (TFLOPS)
+0   1024.0              233.126336             306.228765
+1   2048.0              312.518730             405.600303
+2   4096.0              370.889916             456.039560
+3   8192.0              506.727540             637.063755
+4  16384.0              552.403652             806.933014
+fused-attention-batch4-head32-d64-fwd-causal=False-warp_specialize=False:
+     N_CTX  Triton [FP16] (TFLOPS)  Triton [FP8] (TFLOPS)
+0   1024.0              471.334702             618.995627
+1   2048.0              535.964154             783.268125
+2   4096.0              558.003044             817.036770
+3   8192.0              604.935676             867.659631
+4  16384.0              630.032574             889.133320
+fused-attention-batch4-head32-d64-bwd-causal=True-warp_specialize=False:
+     N_CTX  Triton [FP16] (TFLOPS)  Triton [FP8] (TFLOPS)
+0   1024.0              172.983178             178.866179
+1   2048.0              225.425122             225.619754
+2   4096.0              255.447904             255.686990
+3   8192.0              312.307615             311.705308
+4  16384.0              341.486047             339.959577
+fused-attention-batch4-head32-d64-bwd-causal=False-warp_specialize=False:
+     N_CTX  Triton [FP16] (TFLOPS)  Triton [FP8] (TFLOPS)
+0   1024.0              285.002965             284.926277
+1   2048.0              335.051347             328.969094
+2   4096.0              356.164326             362.170024
+3   8192.0              378.527665             381.254623
+4  16384.0              393.962560             389.631351
+fused-attention-batch4-head32-d128-fwd-causal=True-warp_specialize=False:
+     N_CTX  Triton [FP16] (TFLOPS)  Triton [FP8] (TFLOPS)
+0   1024.0              280.580420             435.558161
+1   2048.0              354.522825             150.084431
+2   4096.0              399.070021             649.923467
+3   8192.0              530.445137             897.108583
+4  16384.0              588.242540            1115.439535
+fused-attention-batch4-head32-d128-fwd-causal=False-warp_specialize=False:
+     N_CTX  Triton [FP16] (TFLOPS)  Triton [FP8] (TFLOPS)
+0   1024.0              548.176107             893.526174
+1   2048.0              572.926239             993.623828
+2   4096.0              607.685540            1119.770606
+3   8192.0              645.755620            1205.604634
+4  16384.0              687.501855            1250.308721
+fused-attention-batch4-head32-d128-bwd-causal=True-warp_specialize=False:
+     N_CTX  Triton [FP16] (TFLOPS)  Triton [FP8] (TFLOPS)
+0   1024.0              181.188175             181.302408
+1   2048.0              250.473040             250.862312
+2   4096.0              303.712780             303.275181
+3   8192.0              358.085587             357.451673
+4  16384.0              387.208132             390.081440
+fused-attention-batch4-head32-d128-bwd-causal=False-warp_specialize=False:
+     N_CTX  Triton [FP16] (TFLOPS)  Triton [FP8] (TFLOPS)
+0   1024.0              319.106455             301.084038
+1   2048.0              365.468612             367.905666
+2   4096.0              411.288769             410.131924
+3   8192.0              441.555653             444.654215
+4  16384.0              466.125831             451.258355

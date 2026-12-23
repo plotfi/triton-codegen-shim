@@ -1,0 +1,12 @@
+group-gemm-performance:
+        N  cuBLAS (runtime(ms))  Triton (runtime(ms))
+0   128.0              0.021640              0.009640
+1   256.0              0.020641              0.010401
+2   512.0              0.023880              0.012800
+3  1024.0              0.040040              0.029880
+group-gemm-performance-m-8192-k-8192:
+        M  cuBLAS (runtime(ms))  Triton (runtime(ms))
+0   128.0              0.203921              0.186161
+1   256.0              0.244502              0.323042
+2   512.0              0.375943              0.547245
+3  1024.0              0.541725              1.040249

@@ -1,0 +1,34 @@
+01-vector-add              vector-add-performance                                     Triton (GB/s)            geomean x1.007  [0.977..1.043] n=16
+01-vector-add              vector-add-performance                                     Torch (GB/s)             geomean x1.006  [0.977..1.040] n=16   (non-Triton column: noise check)
+02-fused-softmax           softmax-performance                                        Triton (GB/s)            geomean x1.017  [0.578..1.216] n=98
+02-fused-softmax           softmax-performance                                        Torch (GB/s)             geomean x0.999  [0.811..1.044] n=98   (non-Triton column: noise check)
+02-fused-softmax           softmax-performance                                        Naive Softmax (GB/s)     geomean x0.990  [0.651..1.028] n=98   (non-Triton column: noise check)
+03-matrix-multiplication   matmul-performance-fp16                                    N                        geomean x1.000  [1.000..1.000] n=31   (non-Triton column: noise check)
+03-matrix-multiplication   matmul-performance-fp16                                    K                        geomean x1.000  [1.000..1.000] n=31   (non-Triton column: noise check)
+03-matrix-multiplication   matmul-performance-fp16                                    rocBLAS (TFLOPS)         geomean x0.994  [0.969..1.010] n=31   (non-Triton column: noise check)
+03-matrix-multiplication   matmul-performance-fp16                                    Triton (TFLOPS)          geomean x0.998  [0.980..1.054] n=31
+03-matrix-multiplication   matmul-performance-fp8                                     N                        geomean x1.000  [1.000..1.000] n=31   (non-Triton column: noise check)
+03-matrix-multiplication   matmul-performance-fp8                                     K                        geomean x1.000  [1.000..1.000] n=31   (non-Triton column: noise check)
+03-matrix-multiplication   matmul-performance-fp8                                     Triton (TFLOPS)          geomean x0.995  [0.949..1.009] n=31
+05-layer-norm              layer-norm-backward                                        Triton (GB/s)            geomean x1.000  [0.975..1.046] n=30
+05-layer-norm              layer-norm-backward                                        Torch (GB/s)             geomean x1.004  [0.983..1.022] n=30   (non-Triton column: noise check)
+06-fused-attention         fused-attention-batch4-head32-d64-fwd-causal=True-warp_spe Triton [FP16] (TFLOPS)   geomean x1.000  [0.989..1.024] n=5
+06-fused-attention         fused-attention-batch4-head32-d64-fwd-causal=True-warp_spe Triton [FP8] (TFLOPS)    geomean x0.979  [0.968..0.993] n=5
+06-fused-attention         fused-attention-batch4-head32-d64-fwd-causal=False-warp_sp Triton [FP16] (TFLOPS)   geomean x0.988  [0.981..1.000] n=5
+06-fused-attention         fused-attention-batch4-head32-d64-fwd-causal=False-warp_sp Triton [FP8] (TFLOPS)    geomean x0.978  [0.963..0.999] n=5
+06-fused-attention         fused-attention-batch4-head32-d64-bwd-causal=True-warp_spe Triton [FP16] (TFLOPS)   geomean x0.983  [0.969..1.005] n=5
+06-fused-attention         fused-attention-batch4-head32-d64-bwd-causal=True-warp_spe Triton [FP8] (TFLOPS)    geomean x0.981  [0.969..1.001] n=5
+06-fused-attention         fused-attention-batch4-head32-d64-bwd-causal=False-warp_sp Triton [FP16] (TFLOPS)   geomean x1.003  [0.990..1.028] n=5
+06-fused-attention         fused-attention-batch4-head32-d64-bwd-causal=False-warp_sp Triton [FP8] (TFLOPS)    geomean x0.992  [0.960..1.015] n=5
+06-fused-attention         fused-attention-batch4-head32-d128-fwd-causal=True-warp_sp Triton [FP16] (TFLOPS)   geomean x1.008  [0.999..1.012] n=5
+06-fused-attention         fused-attention-batch4-head32-d128-fwd-causal=True-warp_sp Triton [FP8] (TFLOPS)    geomean x1.005  [1.001..1.012] n=5
+06-fused-attention         fused-attention-batch4-head32-d128-fwd-causal=False-warp_s Triton [FP16] (TFLOPS)   geomean x0.990  [0.964..1.024] n=5
+06-fused-attention         fused-attention-batch4-head32-d128-fwd-causal=False-warp_s Triton [FP8] (TFLOPS)    geomean x0.999  [0.994..1.014] n=5
+06-fused-attention         fused-attention-batch4-head32-d128-bwd-causal=True-warp_sp Triton [FP16] (TFLOPS)   geomean x0.976  [0.961..0.997] n=5
+06-fused-attention         fused-attention-batch4-head32-d128-bwd-causal=True-warp_sp Triton [FP8] (TFLOPS)    geomean x0.977  [0.961..0.995] n=5
+06-fused-attention         fused-attention-batch4-head32-d128-bwd-causal=False-warp_s Triton [FP16] (TFLOPS)   geomean x1.008  [0.999..1.017] n=5
+06-fused-attention         fused-attention-batch4-head32-d128-bwd-causal=False-warp_s Triton [FP8] (TFLOPS)    geomean x1.002  [0.983..1.016] n=5
+08-grouped-gemm            group-gemm-performance                                     cuBLAS (runtime(ms))     geomean x1.034  [0.994..1.151] n=4   (non-Triton column: noise check)
+08-grouped-gemm            group-gemm-performance                                     Triton (runtime(ms))     geomean x0.995  [0.974..1.021] n=4
+08-grouped-gemm            group-gemm-performance-m-8192-k-8192                       cuBLAS (runtime(ms))     geomean x0.991  [0.982..0.999] n=4   (non-Triton column: noise check)
+08-grouped-gemm            group-gemm-performance-m-8192-k-8192                       Triton (runtime(ms))     geomean x0.997  [0.988..1.001] n=4

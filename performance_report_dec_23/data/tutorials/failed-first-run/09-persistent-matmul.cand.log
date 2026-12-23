@@ -1,0 +1,76 @@
+M=32, N=32, K=32, verification naive vs: 
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (266208) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (266208) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (266208) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (266208) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (299488) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (299488) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (299488) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (299488) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (399328) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (399328) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (399328) exceeds limit (163840) in function 'matmul_kernel'
+error: 09-persistent-matmul.py:115:0: local memory (399328) exceeds limit (163840) in function 'matmul_kernel'
+  Torch: ...  Torch: ✅  
+  hipBLAS: ...  hipBLAS: ✅  
+  Persistent: ...error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (266208) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (266208) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (266208) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (266208) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (199648) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (299488) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (299488) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (299488) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (299488) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (399328) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (399328) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (399328) exceeds limit (163840) in function 'matmul_kernel_persistent'
+error: 09-persistent-matmul.py:296:0: local memory (399328) exceeds limit (163840) in function 'matmul_kernel_persistent'
+  Persistent: ✅  
+  TMA (warp_specialize=False): ...  TMA (warp_specialize=False): ⭕  
+  CLC TMA (warp_specialize=False): ...  CLC TMA (warp_specialize=False): ⭕  
+  TMA Persistent (warp_specialize=False): ...  TMA Persistent (warp_specialize=False): ⭕  
+  TMA Persistent two-CTA (warp_specialize=False): ...  TMA Persistent two-CTA (warp_specialize=False): ⭕  
+  Tensor Descriptor Persistent (warp_specialize=False): ...  Tensor Descriptor Persistent (warp_specialize=False): ⭕  
+
+M=8192, N=8192, K=512, verification naive vs: 
+  Torch: ...  Torch: ✅  
+  hipBLAS: ...  hipBLAS: ✅  
+  Persistent: ...  Persistent: ✅  
+  TMA (warp_specialize=False): ...  TMA (warp_specialize=False): ⭕  
+  CLC TMA (warp_specialize=False): ...  CLC TMA (warp_specialize=False): ⭕  
+  TMA Persistent (warp_specialize=False): ...  TMA Persistent (warp_specialize=False): ⭕  
+  TMA Persistent two-CTA (warp_specialize=False): ...  TMA Persistent two-CTA (warp_specialize=False): ⭕  
+  Tensor Descriptor Persistent (warp_specialize=False): ...  Tensor Descriptor Persistent (warp_specialize=False): ⭕  
+
+Traceback (most recent call last):
+  File "/home/plotfi/TRITON_AMD/triton/python/tutorials/09-persistent-matmul.py", line 862, in <module>
+    proton.start("matmul", hook="triton")
+  File "/home/plotfi/TRITON_AMD/triton/python/triton/profiler/profile.py", line 117, in start
+    _check_env(backend)
+  File "/home/plotfi/TRITON_AMD/triton/python/triton/profiler/profile.py", line 32, in _check_env
+    raise ValueError(
+ValueError: Proton does not work when the environment variable HIP_VISIBLE_DEVICES is set on AMD GPUs. Please unset it and use `ROCR_VISIBLE_DEVICES` instead

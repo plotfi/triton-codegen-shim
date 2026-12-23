@@ -1,0 +1,90 @@
+{
+  "bench": "/home/plotfi/TRITON_AMD/triton/triton-codegen-shim/performance_report_dec_23/benches/softmax.py",
+  "trials": 7,
+  "rep": 500,
+  "summary": {
+    "pin": {
+      "variant": "reference",
+      "env": {},
+      "trials": 7,
+      "median_ms": 0.015320999547839165,
+      "min_ms": 0.015200000256299973,
+      "max_ms": 0.015519999898970127,
+      "speedup_vs_pin": 1.0,
+      "separated": null,
+      "used": {
+        "softmax_kernel-gfx950-080b51379af67c84": "reference"
+      },
+      "correctness_vs_pin": null,
+      "all_ms": [
+        0.015320999547839165,
+        0.015440000221133232,
+        0.015320000238716602,
+        0.015320000238716602,
+        0.015200000256299973,
+        0.015359999611973763,
+        0.015519999898970127
+      ]
+    },
+    "tip": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-latest/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 7,
+      "median_ms": 0.014919999986886978,
+      "min_ms": 0.01432000007480383,
+      "max_ms": 0.015119999647140503,
+      "speedup_vs_pin": 1.0268766462000416,
+      "separated": true,
+      "used": {
+        "softmax_kernel-gfx950-080b51379af67c84": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.015039999969303608,
+        0.014720000326633453,
+        0.014919999986886978,
+        0.01432000007480383,
+        0.014759999699890614,
+        0.014960000291466713,
+        0.015119999647140503
+      ]
+    },
+    "patched": {
+      "variant": "candidate_lib",
+      "env": {
+        "SHIM_CANDIDATE_LIB": "/home/plotfi/TRITON_AMD/triton/llvm-project-patched/install-triton-amd-codegen/lib/libtriton_amd_codegen.so"
+      },
+      "trials": 7,
+      "median_ms": 0.014840000309050083,
+      "min_ms": 0.014759999699890614,
+      "max_ms": 0.014919999986886978,
+      "speedup_vs_pin": 1.0324123469522941,
+      "separated": true,
+      "used": {
+        "softmax_kernel-gfx950-080b51379af67c84": "candidate_lib"
+      },
+      "correctness_vs_pin": {
+        "bit_identical": true,
+        "max_abs_diff": 0.0
+      },
+      "all_ms": [
+        0.014919999986886978,
+        0.014840000309050083,
+        0.014919999986886978,
+        0.014800000004470348,
+        0.014879999682307243,
+        0.014800000004470348,
+        0.014759999699890614
+      ]
+    }
+  },
+  "env": {
+    "SOFTMAX_N": "1024",
+    "HIP_VISIBLE_DEVICES": "0"
+  }
+}

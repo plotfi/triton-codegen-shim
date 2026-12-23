@@ -1,0 +1,2 @@
+{"event":"compile","kernel":"block_scaled_matmul_kernel_cdna4","mode":"compare","pid":622138,"processor":"gfx950","session":"block_scaled_matmul_kernel_cdna4-gfx950-1b5d141c91eaa56a","ts":1798061846.2039897,"used":"candidate_lib"}
+{"event":"compile","kernel":"block_scaled_matmul_kernel_cdna4","mode":"compare","pid":622138,"processor":"gfx950","session":"block_scaled_matmul_kernel_cdna4-gfx950-10473bcb8669fabf","ts":1798061847.6787429,"used":"candidate_lib"}
