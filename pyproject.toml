@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triton-codegen-shim"
+version = "0.1.0"
+description = "Tools around libtriton_amd_codegen_shim.so: sessions, validation, differential testing, agent-driven optimization"
+requires-python = ">=3.9"
+
+[project.scripts]
+triton-codegen-shim = "triton_codegen_shim.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["python"]
